@@ -2,8 +2,8 @@
  * Converts the web app's fixtures into an NDJSON file for `sanity dataset import`,
  * so the Sanity dataset starts with exactly the content the offline demo shows.
  *
- *   pnpm --filter @block-lab/studio seed:build     → writes seed/seed.ndjson (no network)
- *   pnpm --filter @block-lab/studio seed:import    → imports it (needs `sanity login`; writes to the dataset)
+ *   pnpm --filter @block-lab/studio seed:build [--brand <slug>]...   → writes seed/seed.ndjson (no network)
+ *   pnpm --filter @block-lab/studio seed:import --brand <slug>       → imports it (see scripts/import-seed.ts)
  *
  * Notes:
  * - Document IDs with a dot are private in Sanity, so `northwind.page.home` becomes `northwind-page-home`.
@@ -98,10 +98,24 @@ function convertDoc(doc: Obj): Obj {
   return { ...convertFields(doc, type), _id: toId(String(doc._id)), _type: type };
 }
 
+/** `--brand a --brand b` limits the seed to those brands; no flag means every brand. */
+const args = process.argv.slice(2);
+const wanted = args.filter((_, i) => args[i - 1] === "--brand");
+const available = readdirSync(fixturesDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+const unknown = wanted.filter((b) => !available.includes(b));
+if (unknown.length) {
+  console.error(
+    `Unknown brand(s): ${unknown.join(", ")}. Fixtures exist for: ${available.join(", ")}.`,
+  );
+  process.exit(1);
+}
+
 const docs: Obj[] = [];
-for (const brand of readdirSync(fixturesDir, { withFileTypes: true }).filter((d) =>
-  d.isDirectory(),
-)) {
+for (const brand of available
+  .filter((name) => wanted.length === 0 || wanted.includes(name))
+  .map((name) => ({ name }))) {
   const dir = join(fixturesDir, brand.name);
   const brandDoc = readJson(join(dir, "brand.json")) as Obj;
   docs.push(convertDoc(brandDoc));

@@ -2,7 +2,7 @@
 // Deployed by Workers Builds from GitHub; see docs/deployment.md.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "block-lab",
+  "name": "blocks-lab",
   "compatibility_date": "2026-12-09",
   "assets": {
     "directory": "./apps/web/dist",

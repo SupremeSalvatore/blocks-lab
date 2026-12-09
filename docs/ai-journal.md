@@ -84,3 +84,11 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - Both workflows failed in under a second: `Node.js v22.21.0 is not supported by Astro! ... ">=22.23.4"`. `.nvmrc` pinned 22.21.0 (Sanity's minimum), but Astro 7.4.14 raised its own floor. Locally everything had run on Node 26, so the pin was never exercised. "All checks pass locally" was true, and it still wasn't evidence for CI.
 - Fix: `.nvmrc` → `24` (current LTS, also Cloudflare Workers Builds' default), `engines.node` → `>=22.23.4`.
 - Lesson: when a pin exists, test with the pinned version, or let CI be the first real run and say so.
+
+### Follow-up: going live safely
+
+- Live at https://blocks-lab.milosposkuricakg.workers.dev. Linked in the README; `site` in `astro.config.mjs` now points there (canonical URLs used a placeholder domain until now).
+- Worker name aligned with Cloudflare (`blocks-lab`); the dashboard name won over the config.
+- **Risk found while explaining the workflow, not by a test:** `seed:import` re-imported every brand with `--replace`. Adding a fourth brand the documented way would have silently reverted every Studio edit on the other three. It now requires `--brand <slug>` (or `--all`) and defaults to `--missing`; `--replace` must be asked for.
+- `main` is protected: PR required, CI + Lighthouse must be green, admins included. Cloudflare deploys `main`, so only green code ships. Content publishes stay outside git.
+- The user asked whether the live site's URL needs a Sanity CORS entry. It doesn't: only the browser-side Studio calls the API. Documented in `docs/deployment.md`.

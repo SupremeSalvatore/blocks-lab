@@ -30,7 +30,7 @@ export async function fetchBrandContent(brand: BrandSlug) {
     const { projectId, dataset } = sanityClient.config();
     throw new Error(
       `No content for brand "${brand}" in Sanity (${projectId}/${dataset}). ` +
-        `Seed the dataset with \`pnpm --filter @block-lab/studio seed:import\`, ` +
+        `Create it in the Studio, or import it with \`pnpm --filter @block-lab/studio seed:import --brand ${brand}\`, ` +
         `or build from fixtures with USE_FIXTURES=true.`,
     );
   }
