@@ -1,12 +1,12 @@
 {
-  "_id": "northwind.page.home",
+  "_id": "northwind-page-home",
   "_type": "page",
   "title": "Home",
   "slug": {
     "current": "home"
   },
   "brand": {
-    "_ref": "brand.northwind"
+    "_ref": "brand-northwind"
   },
   "seo": {
     "title": "Northwind Coffee: Slow-roasted coffee, delivered while it still sings",
@@ -36,7 +36,7 @@
       "secondaryCta": {
         "label": "About us",
         "internal": {
-          "_ref": "northwind.page.about"
+          "_ref": "northwind-page-about"
         }
       },
       "layout": "centered"
@@ -197,13 +197,13 @@
       "heading": "Notes from the morning crowd",
       "testimonials": [
         {
-          "_ref": "northwind.testimonial.1"
+          "_ref": "northwind-testimonial-1"
         },
         {
-          "_ref": "northwind.testimonial.2"
+          "_ref": "northwind-testimonial-2"
         },
         {
-          "_ref": "northwind.testimonial.3"
+          "_ref": "northwind-testimonial-3"
         }
       ]
     },
@@ -254,7 +254,7 @@
       "cta": {
         "label": "Start my subscription",
         "internal": {
-          "_ref": "northwind.page.about"
+          "_ref": "northwind-page-about"
         }
       },
       "tone": "default"

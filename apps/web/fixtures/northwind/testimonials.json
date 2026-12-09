@@ -1,6 +1,6 @@
 [
   {
-    "_id": "northwind.testimonial.1",
+    "_id": "northwind-testimonial-1",
     "_type": "testimonial",
     "quote": "The Ethiopian roast tastes like apricots and honey. I did not know coffee could do that.",
     "author": "Mira Okafor",
@@ -8,14 +8,14 @@
     "company": "Lisbon"
   },
   {
-    "_id": "northwind.testimonial.2",
+    "_id": "northwind-testimonial-2",
     "_type": "testimonial",
     "quote": "Arrives fresher than anything from the shop down the street, and the brew cards actually help.",
     "author": "Tomás Reyes",
     "role": "Subscriber since 2024"
   },
   {
-    "_id": "northwind.testimonial.3",
+    "_id": "northwind-testimonial-3",
     "_type": "testimonial",
     "quote": "Our office switched in January. Nobody has complained once, which is a first.",
     "author": "Hanna Lind",

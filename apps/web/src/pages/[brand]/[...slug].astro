@@ -7,8 +7,8 @@ import { brands, type BrandSlug } from "@/lib/brands";
 import { getAllPageRoutes, getNavigation, getSiteSettings } from "@/lib/content";
 import type { Page } from "@/lib/content/schema";
 
-export function getStaticPaths() {
-  return getAllPageRoutes().map(({ brand, page }) => ({
+export async function getStaticPaths() {
+  return (await getAllPageRoutes()).map(({ brand, page }) => ({
     params: { brand, slug: page.slug === "home" ? undefined : page.slug },
     props: { brandSlug: brand, page },
   }));
@@ -21,8 +21,8 @@ interface Props {
 
 const { brandSlug, page } = Astro.props;
 const brand = brands[brandSlug];
-const navigation = getNavigation(brandSlug);
-const settings = getSiteSettings(brandSlug);
+const navigation = await getNavigation(brandSlug);
+const settings = await getSiteSettings(brandSlug);
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description} brand={brand}>

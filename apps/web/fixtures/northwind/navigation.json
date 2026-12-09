@@ -1,15 +1,15 @@
 {
-  "_id": "northwind.navigation",
+  "_id": "northwind-navigation",
   "_type": "navigation",
   "brand": {
-    "_ref": "brand.northwind"
+    "_ref": "brand-northwind"
   },
   "items": [
     {
       "_key": "n1",
       "label": "Home",
       "internal": {
-        "_ref": "northwind.page.home"
+        "_ref": "northwind-page-home"
       }
     },
     {
@@ -21,7 +21,7 @@
       "_key": "n3",
       "label": "About",
       "internal": {
-        "_ref": "northwind.page.about"
+        "_ref": "northwind-page-about"
       },
       "children": [
         {

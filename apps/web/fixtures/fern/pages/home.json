@@ -1,12 +1,12 @@
 {
-  "_id": "fern.page.home",
+  "_id": "fern-page-home",
   "_type": "page",
   "title": "Home",
   "slug": {
     "current": "home"
   },
   "brand": {
-    "_ref": "brand.fern"
+    "_ref": "brand-fern"
   },
   "seo": {
     "title": "Fern Health: Healthcare that feels like a conversation",
@@ -36,7 +36,7 @@
       "secondaryCta": {
         "label": "About us",
         "internal": {
-          "_ref": "fern.page.about"
+          "_ref": "fern-page-about"
         }
       },
       "layout": "centered"
@@ -180,13 +180,13 @@
       "heading": "In their words",
       "testimonials": [
         {
-          "_ref": "fern.testimonial.1"
+          "_ref": "fern-testimonial-1"
         },
         {
-          "_ref": "fern.testimonial.2"
+          "_ref": "fern-testimonial-2"
         },
         {
-          "_ref": "fern.testimonial.3"
+          "_ref": "fern-testimonial-3"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "cta": {
         "label": "Book a visit",
         "internal": {
-          "_ref": "fern.page.about"
+          "_ref": "fern-page-about"
         }
       },
       "tone": "default"

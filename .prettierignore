@@ -5,3 +5,5 @@ pnpm-lock.yaml
 test-results/
 playwright-report/
 apps/web/public/
+apps/web/src/lib/sanity/sanity.types.ts
+**/.sanity/

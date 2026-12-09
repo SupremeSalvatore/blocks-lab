@@ -20,3 +20,21 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - **Guardrails added:** an ESLint rule that rejects hex colors in components, layouts and pages, and `pnpm check:contrast`, which checks WCAG AA for every semantic color pair in every brand.
 - **Rule added to CLAUDE.md:** none.
 - **Results:** `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm test:e2e` ✓ (48 passed, 2 desktop-only checks skipped on mobile), contrast ✓. JS: 0 KB on the landing page, about 5 KB gzipped on brand pages (accordion).
+
+## 2026-12-09: Phase 2, Sanity Studio and the typed content pipeline
+
+- **Asked:** start Phase 2 with Sanity project `f24dw9q3`, dataset `production`.
+- **Plan changes during the session:**
+  - The Studio was scaffolded by hand instead of with `npm create sanity`, because the CLI needs an interactive login. The CLI's own `clean` template was read first, so the setup matches Sanity 7.
+  - The versions are new again: Sanity 7.0 (released the day before), which needs Node ≥ 22.21. `.nvmrc` and `engines` were bumped.
+  - Constants both sides need (block types, icon list, spacing options, max lengths) moved into a small `@block-lab/content-model` package, so the Studio and the web app cannot disagree about them.
+  - `.env.example` files were not created, because CLAUDE.md says never to touch `.env*`. The project ID and dataset are public, so they are committed defaults with env overrides.
+- **What it got right:** the schema follows the README's modeling principles (constrained options, references for links and testimonials, required alt text, max lengths), and the desk structure groups content by brand with "create" pre-filling the brand.
+- **What tools and tests caught:**
+  - `@sanity/icons` moved every icon to its own entry point. The typecheck error named the new import path.
+  - TypeGen did not resolve the `@/` alias in query files. They now use relative imports.
+  - A new offline test runs the real GROQ query against the seed data with `groq-js` and compares the result with the fixtures. It found two mismatches on its first run: second-level nav links had no `children` array, and fixture IDs used dots. Dots make documents private in Sanity, so public reads would have silently returned nothing. Fixtures now use dashes.
+  - A compile-time contract (`lib/sanity/contract.ts`) checks that every block's GROQ projection has the same fields as the content schema. It was verified by deleting a field and watching typecheck fail.
+- **Not done yet:** importing the seed into the dataset. That needs `sanity login` and writes to the dataset, so it waits for the user.
+- **Rule added to CLAUDE.md:** none.
+- **Results:** `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm test` ✓ (3), `pnpm test:e2e` ✓ (48 passed, 2 skipped), Studio build ✓. A plain `pnpm build` against Sanity fails on purpose until the dataset is seeded, with a message that says so.

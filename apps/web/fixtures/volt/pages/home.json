@@ -1,12 +1,12 @@
 {
-  "_id": "volt.page.home",
+  "_id": "volt-page-home",
   "_type": "page",
   "title": "Home",
   "slug": {
     "current": "home"
   },
   "brand": {
-    "_ref": "brand.volt"
+    "_ref": "brand-volt"
   },
   "seo": {
     "title": "Volt Fintech: Payments infrastructure that keeps up with your ledger",
@@ -36,7 +36,7 @@
       "secondaryCta": {
         "label": "About us",
         "internal": {
-          "_ref": "volt.page.about"
+          "_ref": "volt-page-about"
         }
       },
       "layout": "split"
@@ -244,13 +244,13 @@
       "heading": "What finance teams say",
       "testimonials": [
         {
-          "_ref": "volt.testimonial.1"
+          "_ref": "volt-testimonial-1"
         },
         {
-          "_ref": "volt.testimonial.2"
+          "_ref": "volt-testimonial-2"
         },
         {
-          "_ref": "volt.testimonial.3"
+          "_ref": "volt-testimonial-3"
         }
       ]
     },
@@ -301,7 +301,7 @@
       "cta": {
         "label": "Book a demo",
         "internal": {
-          "_ref": "volt.page.about"
+          "_ref": "volt-page-about"
         }
       },
       "tone": "inverted"

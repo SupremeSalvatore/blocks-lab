@@ -1,12 +1,12 @@
 {
-  "_id": "northwind.page.about",
+  "_id": "northwind-page-about",
   "_type": "page",
   "title": "About",
   "slug": {
     "current": "about"
   },
   "brand": {
-    "_ref": "brand.northwind"
+    "_ref": "brand-northwind"
   },
   "seo": {
     "title": "About Northwind Coffee",
@@ -72,7 +72,7 @@
       "heading": "Notes from the morning crowd",
       "testimonials": [
         {
-          "_ref": "northwind.testimonial.1"
+          "_ref": "northwind-testimonial-1"
         }
       ]
     },
@@ -89,7 +89,7 @@
       "cta": {
         "label": "See the menu",
         "internal": {
-          "_ref": "northwind.page.home"
+          "_ref": "northwind-page-home"
         }
       },
       "tone": "inverted"

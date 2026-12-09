@@ -1,13 +1,14 @@
 /**
  * The one entry point for content. Components and pages never know whether
- * content came from Sanity or from fixtures.
+ * content came from Sanity or from fixtures: both sources return the same
+ * shape, and both are validated against lib/content/schema.ts.
  *
- * Phase 1 ships the fixture source only. The Sanity source plugs in here in
- * Phase 2 behind the same functions and return types.
+ * Source: fixtures when USE_FIXTURES=true (offline demos, tests), Sanity otherwise.
  */
 import type { z } from "astro/zod";
 import { BRAND_SLUGS, type BrandSlug } from "@/lib/brands";
 import { loadRawBrandContent, resolveReferences } from "@/lib/content/fixtures";
+import { fetchBrandContent } from "@/lib/content/sanity";
 import {
   navigationSchema,
   pageSchema,
@@ -25,7 +26,10 @@ interface BrandContent {
   siteSettings: SiteSettings;
 }
 
-const cache = new Map<BrandSlug, BrandContent>();
+export const contentSource: "fixtures" | "sanity" =
+  import.meta.env.USE_FIXTURES === "true" ? "fixtures" : "sanity";
+
+const cache = new Map<BrandSlug, Promise<BrandContent>>();
 
 function parse<T>(label: string, schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
@@ -38,48 +42,63 @@ function parse<T>(label: string, schema: z.ZodType<T>, value: unknown): T {
   return result.data;
 }
 
-function loadBrand(brand: BrandSlug): BrandContent {
-  const cached = cache.get(brand);
-  if (cached) return cached;
-  const resolved = resolveReferences(brand, loadRawBrandContent(brand));
-  const content: BrandContent = {
-    pages: resolved.pages.map((page) => parse(`${brand} page ${page._id}`, pageSchema, page)),
-    navigation: parse(`${brand} navigation`, navigationSchema, resolved.navigation),
-    siteSettings: parse(`${brand} site settings`, siteSettingsSchema, resolved.siteSettings),
+async function fetchRaw(brand: BrandSlug) {
+  return contentSource === "fixtures"
+    ? resolveReferences(brand, loadRawBrandContent(brand))
+    : fetchBrandContent(brand);
+}
+
+async function parseBrand(brand: BrandSlug): Promise<BrandContent> {
+  const raw = await fetchRaw(brand);
+  const label = `${brand} (${contentSource})`;
+  return {
+    pages: raw.pages.map((page, i) => parse(`${label} page #${i}`, pageSchema, page)),
+    navigation: parse(`${label} navigation`, navigationSchema, raw.navigation),
+    siteSettings: parse(`${label} site settings`, siteSettingsSchema, raw.siteSettings),
   };
-  cache.set(brand, content);
+}
+
+/** Loads and validates a brand's content once per build. */
+function loadBrand(brand: BrandSlug): Promise<BrandContent> {
+  let content = cache.get(brand);
+  if (!content) {
+    content = parseBrand(brand);
+    cache.set(brand, content);
+  }
   return content;
 }
 
-/** All pages of a brand, home first. */
-export function getPages(brand: BrandSlug): Page[] {
-  return [...loadBrand(brand).pages].sort(
+export async function getPages(brand: BrandSlug): Promise<Page[]> {
+  return [...(await loadBrand(brand)).pages].sort(
     (a, b) => Number(b.slug === "home") - Number(a.slug === "home") || a.slug.localeCompare(b.slug),
   );
 }
 
-export function getPage(brand: BrandSlug, slug: string): Page | undefined {
-  return getPages(brand).find((page) => page.slug === slug);
+export async function getPage(brand: BrandSlug, slug: string): Promise<Page | undefined> {
+  return (await getPages(brand)).find((page) => page.slug === slug);
 }
 
-export function getNavigation(brand: BrandSlug): Navigation {
-  return loadBrand(brand).navigation;
+export async function getNavigation(brand: BrandSlug): Promise<Navigation> {
+  return (await loadBrand(brand)).navigation;
 }
 
-export function getSiteSettings(brand: BrandSlug): SiteSettings {
-  return loadBrand(brand).siteSettings;
+export async function getSiteSettings(brand: BrandSlug): Promise<SiteSettings> {
+  return (await loadBrand(brand)).siteSettings;
 }
 
 /** Every static route: one per page per brand. */
-export function getAllPageRoutes(): { brand: BrandSlug; page: Page }[] {
-  return BRAND_SLUGS.flatMap((brand) => getPages(brand).map((page) => ({ brand, page })));
+export async function getAllPageRoutes(): Promise<{ brand: BrandSlug; page: Page }[]> {
+  const perBrand = await Promise.all(
+    BRAND_SLUGS.map(async (brand) => (await getPages(brand)).map((page) => ({ brand, page }))),
+  );
+  return perBrand.flat();
 }
 
 /** First example of every block type for every brand, for /lab/blocks. */
-export function getBlockExamples(): Map<BlockType, Map<BrandSlug, PageBlock>> {
+export async function getBlockExamples(): Promise<Map<BlockType, Map<BrandSlug, PageBlock>>> {
   const examples = new Map<BlockType, Map<BrandSlug, PageBlock>>();
   for (const brand of BRAND_SLUGS) {
-    for (const page of getPages(brand)) {
+    for (const page of await getPages(brand)) {
       for (const block of page.blocks) {
         const perBrand = examples.get(block._type) ?? new Map<BrandSlug, PageBlock>();
         if (!perBrand.has(brand)) perBrand.set(brand, block);

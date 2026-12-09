@@ -1,21 +1,21 @@
 {
-  "_id": "northwind.siteSettings",
+  "_id": "northwind-siteSettings",
   "_type": "siteSettings",
   "brand": {
-    "_ref": "brand.northwind"
+    "_ref": "brand-northwind"
   },
   "tagline": "Small-batch coffee, roasted to order. Fictional, but delicious in spirit.",
   "footerLinks": [
     {
       "label": "Home",
       "internal": {
-        "_ref": "northwind.page.home"
+        "_ref": "northwind-page-home"
       }
     },
     {
       "label": "About",
       "internal": {
-        "_ref": "northwind.page.about"
+        "_ref": "northwind-page-about"
       }
     },
     {
@@ -42,7 +42,7 @@
     "link": {
       "label": "Read the notes",
       "internal": {
-        "_ref": "northwind.page.about"
+        "_ref": "northwind-page-about"
       }
     }
   }

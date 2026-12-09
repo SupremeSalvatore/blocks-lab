@@ -455,10 +455,15 @@ pnpm install
 USE_FIXTURES=true pnpm dev
 
 # Option B: with Sanity
-cp apps/web/.env.example apps/web/.env      # add SANITY_PROJECT_ID, SANITY_DATASET
-cp apps/studio/.env.example apps/studio/.env
-pnpm dev                                     # web on :4321, studio on :3333
+pnpm --filter @block-lab/studio exec sanity login   # once
+pnpm --filter @block-lab/studio seed:import         # first time only: fixtures → dataset
+pnpm dev                                            # web on :4321, studio on :3333
 ```
+
+The Sanity project ID and dataset are public identifiers, so they have committed defaults
+(`apps/studio/env.ts`, `apps/web/src/lib/sanity/config.ts`). Override them with
+`PUBLIC_SANITY_PROJECT_ID` / `PUBLIC_SANITY_DATASET` (web) and `SANITY_STUDIO_PROJECT_ID` /
+`SANITY_STUDIO_DATASET` (studio). A `SANITY_API_READ_TOKEN` is only needed for a private dataset.
 
 Then open:
 
@@ -470,17 +475,19 @@ Then open:
 
 ## Scripts
 
-| Command                         | What it does                                   |
-| ------------------------------- | ---------------------------------------------- |
-| `pnpm dev`                      | Runs web + studio                              |
-| `pnpm build`                    | Builds all brands statically                   |
-| `pnpm typegen`                  | Regenerates Sanity types from schema + queries |
-| `pnpm typecheck`                | Strict TypeScript across the monorepo          |
-| `pnpm lint`                     | ESLint + Prettier check                        |
-| `pnpm test:e2e`                 | Playwright: every page × every brand, plus axe |
-| `pnpm test:visual`              | Screenshot diffs per block × brand             |
-| `pnpm lhci`                     | Lighthouse CI against the performance budget   |
-| `pnpm migrate <name> --dry-run` | Runs a content migration without writing       |
+| Command                         | What it does                                             |
+| ------------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                      | Runs web + studio                                        |
+| `pnpm build`                    | Builds all brands statically                             |
+| `pnpm typegen`                  | Regenerates Sanity types from schema + queries           |
+| `pnpm test`                     | Unit tests: the GROQ query run against the seed data     |
+| `pnpm seed:build`               | Converts fixtures into a Sanity import file (no network) |
+| `pnpm typecheck`                | Strict TypeScript across the monorepo                    |
+| `pnpm lint`                     | ESLint + Prettier check                                  |
+| `pnpm test:e2e`                 | Playwright: every page × every brand, plus axe           |
+| `pnpm test:visual`              | Screenshot diffs per block × brand                       |
+| `pnpm lhci`                     | Lighthouse CI against the performance budget             |
+| `pnpm migrate <name> --dry-run` | Runs a content migration without writing                 |
 
 ---
 

@@ -12,10 +12,12 @@ interface Props {
 }
 
 const { current, slug = "home", class: className = "" } = Astro.props;
-const links = brandList.map((brand) => ({
-  ...brand,
-  href: pagePath(brand.slug, getPage(brand.slug, slug) ? slug : "home"),
-}));
+const links = await Promise.all(
+  brandList.map(async (brand) => ({
+    ...brand,
+    href: pagePath(brand.slug, (await getPage(brand.slug, slug)) ? slug : "home"),
+  })),
+);
 ---
 
 <nav aria-label="Switch brand" class={cn("flex items-center gap-1 text-sm", className)}>

@@ -1,21 +1,21 @@
 {
-  "_id": "fern.siteSettings",
+  "_id": "fern-siteSettings",
   "_type": "siteSettings",
   "brand": {
-    "_ref": "brand.fern"
+    "_ref": "brand-fern"
   },
   "tagline": "Calm, unhurried care. A fictional health brand created for the Block Lab demo.",
   "footerLinks": [
     {
       "label": "Home",
       "internal": {
-        "_ref": "fern.page.home"
+        "_ref": "fern-page-home"
       }
     },
     {
       "label": "About",
       "internal": {
-        "_ref": "fern.page.about"
+        "_ref": "fern-page-about"
       }
     },
     {
@@ -42,7 +42,7 @@
     "link": {
       "label": "Learn more",
       "internal": {
-        "_ref": "fern.page.about"
+        "_ref": "fern-page-about"
       }
     }
   }

@@ -1,15 +1,15 @@
 {
-  "_id": "fern.navigation",
+  "_id": "fern-navigation",
   "_type": "navigation",
   "brand": {
-    "_ref": "brand.fern"
+    "_ref": "brand-fern"
   },
   "items": [
     {
       "_key": "n1",
       "label": "Home",
       "internal": {
-        "_ref": "fern.page.home"
+        "_ref": "fern-page-home"
       }
     },
     {
@@ -21,7 +21,7 @@
       "_key": "n3",
       "label": "About",
       "internal": {
-        "_ref": "fern.page.about"
+        "_ref": "fern-page-about"
       },
       "children": [
         {

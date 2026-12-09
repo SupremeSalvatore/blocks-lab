@@ -1,12 +1,12 @@
 {
-  "_id": "volt.page.about",
+  "_id": "volt-page-about",
   "_type": "page",
   "title": "About",
   "slug": {
     "current": "about"
   },
   "brand": {
-    "_ref": "brand.volt"
+    "_ref": "brand-volt"
   },
   "seo": {
     "title": "About Volt Fintech",
@@ -78,7 +78,7 @@
       "heading": "What finance teams say",
       "testimonials": [
         {
-          "_ref": "volt.testimonial.1"
+          "_ref": "volt-testimonial-1"
         }
       ]
     },
@@ -95,7 +95,7 @@
       "cta": {
         "label": "See open roles",
         "internal": {
-          "_ref": "volt.page.home"
+          "_ref": "volt-page-home"
         }
       },
       "tone": "default"

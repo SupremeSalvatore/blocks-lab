@@ -6,25 +6,20 @@
  * types are checked against it, so components never care where content came from.
  */
 import { z } from "astro/zod";
+import {
+  CTA_TONES,
+  FEATURE_ICONS,
+  HERO_LAYOUTS,
+  LIMITS,
+  SPACING_OPTIONS,
+} from "@block-lab/content-model";
 
-export const FEATURE_ICONS = [
-  "coffee",
-  "leaf",
-  "zap",
-  "shield",
-  "chart-line",
-  "heart",
-  "clock",
-  "sparkles",
-  "globe",
-  "users",
-  "lock",
-] as const;
+export { FEATURE_ICONS };
 
 const key = z.string().min(1);
 
 export const linkSchema = z.object({
-  label: z.string().min(1).max(40),
+  label: z.string().min(1).max(LIMITS.linkLabel),
   href: z.string().min(1),
   external: z.boolean(),
 });
@@ -36,7 +31,7 @@ export const imageSchema = z.object({
   height: z.number().int().positive(),
 });
 
-const spacing = z.enum(["none", "default", "large"]);
+const spacing = z.enum(SPACING_OPTIONS);
 
 export const blockSettingsSchema = z.object({
   anchor: z
@@ -61,24 +56,24 @@ const block = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) =>
   });
 
 export const heroSchema = block("hero", {
-  heading: z.string().min(1).max(80),
-  subheading: z.string().max(220).optional(),
+  heading: z.string().min(1).max(LIMITS.heading),
+  subheading: z.string().max(LIMITS.subheading).optional(),
   image: imageSchema.optional(),
   primaryCta: linkSchema.optional(),
   secondaryCta: linkSchema.optional(),
-  layout: z.enum(["centered", "split"]).default("centered"),
+  layout: z.enum(HERO_LAYOUTS).default("centered"),
 });
 
 export const featureGridSchema = block("featureGrid", {
-  heading: z.string().min(1).max(80),
-  intro: z.string().max(240).optional(),
+  heading: z.string().min(1).max(LIMITS.heading),
+  intro: z.string().max(LIMITS.intro).optional(),
   features: z
     .array(
       z.object({
         _key: key,
         icon: z.enum(FEATURE_ICONS),
-        title: z.string().min(1).max(60),
-        text: z.string().min(1).max(240),
+        title: z.string().min(1).max(LIMITS.featureTitle),
+        text: z.string().min(1).max(LIMITS.featureText),
       }),
     )
     .min(2)
@@ -86,7 +81,7 @@ export const featureGridSchema = block("featureGrid", {
 });
 
 export const logoCloudSchema = block("logoCloud", {
-  heading: z.string().max(80).optional(),
+  heading: z.string().max(LIMITS.heading).optional(),
   marquee: z.boolean().default(false),
   logos: z
     .array(z.object({ _key: key, name: z.string().min(1), image: imageSchema }))
@@ -96,25 +91,25 @@ export const logoCloudSchema = block("logoCloud", {
 
 export const testimonialSchema = z.object({
   _id: z.string().min(1),
-  quote: z.string().min(1).max(400),
+  quote: z.string().min(1).max(LIMITS.quote),
   author: z.string().min(1),
   role: z.string().optional(),
   company: z.string().optional(),
 });
 
 export const testimonialsSchema = block("testimonials", {
-  heading: z.string().min(1).max(80),
+  heading: z.string().min(1).max(LIMITS.heading),
   testimonials: z.array(testimonialSchema).min(1).max(6),
 });
 
 export const statsSchema = block("stats", {
-  heading: z.string().max(80).optional(),
+  heading: z.string().max(LIMITS.heading).optional(),
   stats: z
     .array(
       z.object({
         _key: key,
-        value: z.string().min(1).max(12),
-        label: z.string().min(1).max(60),
+        value: z.string().min(1).max(LIMITS.statValue),
+        label: z.string().min(1).max(LIMITS.statLabel),
       }),
     )
     .min(2)
@@ -122,23 +117,23 @@ export const statsSchema = block("stats", {
 });
 
 export const faqSchema = block("faq", {
-  heading: z.string().min(1).max(80),
+  heading: z.string().min(1).max(LIMITS.heading),
   items: z
     .array(
       z.object({
         _key: key,
-        question: z.string().min(1).max(160),
-        answer: z.string().min(1).max(1200),
+        question: z.string().min(1).max(LIMITS.question),
+        answer: z.string().min(1).max(LIMITS.answer),
       }),
     )
     .min(1),
 });
 
 export const ctaSchema = block("cta", {
-  heading: z.string().min(1).max(80),
-  text: z.string().max(240).optional(),
+  heading: z.string().min(1).max(LIMITS.heading),
+  text: z.string().max(LIMITS.intro).optional(),
   cta: linkSchema,
-  tone: z.enum(["default", "inverted"]).default("default"),
+  tone: z.enum(CTA_TONES).default("default"),
 });
 
 export const pageBlockSchema = z.discriminatedUnion("_type", [
@@ -152,8 +147,8 @@ export const pageBlockSchema = z.discriminatedUnion("_type", [
 ]);
 
 export const seoSchema = z.object({
-  title: z.string().min(1).max(70),
-  description: z.string().min(1).max(160),
+  title: z.string().min(1).max(LIMITS.seoTitle),
+  description: z.string().min(1).max(LIMITS.seoDescription),
 });
 
 export const pageSchema = z.object({
@@ -177,9 +172,9 @@ export const navigationSchema = z.object({
 
 export const siteSettingsSchema = z.object({
   announcement: z
-    .object({ text: z.string().min(1).max(120), link: linkSchema.optional() })
+    .object({ text: z.string().min(1).max(LIMITS.announcement), link: linkSchema.optional() })
     .optional(),
-  tagline: z.string().min(1).max(160),
+  tagline: z.string().min(1).max(LIMITS.tagline),
   footerLinks: z.array(linkSchema).max(12),
   social: z.array(linkSchema).max(6),
 });

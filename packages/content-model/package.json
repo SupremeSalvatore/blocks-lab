@@ -1,0 +1,10 @@
+{
+  "name": "@block-lab/content-model",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Constants shared by the Studio schema and the web app, so both sides of the content model agree.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

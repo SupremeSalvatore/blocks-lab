@@ -1,21 +1,21 @@
 {
-  "_id": "volt.siteSettings",
+  "_id": "volt-siteSettings",
   "_type": "siteSettings",
   "brand": {
-    "_ref": "brand.volt"
+    "_ref": "brand-volt"
   },
   "tagline": "Payments infrastructure for finance teams. A fictional company built for this demo.",
   "footerLinks": [
     {
       "label": "Home",
       "internal": {
-        "_ref": "volt.page.home"
+        "_ref": "volt-page-home"
       }
     },
     {
       "label": "About",
       "internal": {
-        "_ref": "volt.page.about"
+        "_ref": "volt-page-about"
       }
     },
     {

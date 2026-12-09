@@ -5,7 +5,7 @@ import BlockRenderer from "@/components/BlockRenderer.astro";
 import { brandList, brands } from "@/lib/brands";
 import { getBlockExamples } from "@/lib/content";
 
-const examples = getBlockExamples();
+const examples = await getBlockExamples();
 ---
 
 <BaseLayout
