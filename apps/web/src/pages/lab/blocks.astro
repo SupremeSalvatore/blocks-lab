@@ -3,7 +3,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Container } from "@/components/ui/container";
 import BlockRenderer from "@/components/BlockRenderer.astro";
 import { brandList, brands } from "@/lib/brands";
-import { getBlockExamples } from "@/lib/content";
+import { getBrandNames, getBlockExamples } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 
 const examples = await getBlockExamples();
 ---
@@ -48,7 +50,7 @@ const examples = await getBlockExamples();
               class="overflow-hidden rounded-xl border bg-background text-foreground"
             >
               <p class="border-b bg-muted px-4 py-2 text-xs font-medium text-muted-foreground">
-                {brand.name}
+                {brandNames[brand.slug]}
               </p>
               {block ? (
                 <BlockRenderer blocks={[block]} standalone />

@@ -4,6 +4,9 @@ import { Separator } from "@/components/ui/separator";
 import ReskinBar from "@/components/layout/ReskinBar.astro";
 import type { Brand } from "@/lib/brands";
 import type { SiteSettings } from "@/lib/content/schema";
+import { getBrandNames } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 
 interface Props {
   brand: Brand;
@@ -17,7 +20,7 @@ const { brand, settings } = Astro.props;
   <Container class="flex flex-col gap-8 py-12">
     <div class="flex flex-col justify-between gap-8 md:flex-row">
       <div class="max-w-sm">
-        <p class="font-heading text-lg font-bold text-foreground">{brand.name}</p>
+        <p class="font-heading text-lg font-bold text-foreground">{brandNames[brand.slug]}</p>
         <p class="mt-2 text-sm">{settings.tagline}</p>
       </div>
       <nav aria-label="Footer">
@@ -47,7 +50,7 @@ const { brand, settings } = Astro.props;
     </div>
     <Separator />
     <div class="flex flex-col justify-between gap-4 text-sm md:flex-row md:items-center">
-      <p>{brand.name} is a fictional brand. Block Lab demo content.</p>
+      <p>{brandNames[brand.slug]} is a fictional brand. Block Lab demo content.</p>
       <ReskinBar current={brand.slug} />
     </div>
   </Container>

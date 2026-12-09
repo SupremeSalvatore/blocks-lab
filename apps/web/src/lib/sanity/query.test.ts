@@ -11,7 +11,12 @@ import { evaluate, parse } from "groq-js";
 import { beforeAll, describe, expect, it } from "vitest";
 import { BRAND_SLUGS } from "@/lib/brands";
 import { brandContentQuery } from "@/lib/sanity/queries";
-import { navigationSchema, pageSchema, siteSettingsSchema } from "@/lib/content/schema";
+import {
+  brandInfoSchema,
+  navigationSchema,
+  pageSchema,
+  siteSettingsSchema,
+} from "@/lib/content/schema";
 import { resolveReferences, loadRawBrandContent } from "@/lib/content/fixtures";
 import { dropNulls } from "@/lib/content/sanity";
 
@@ -65,11 +70,13 @@ describe("brandContentQuery against the seed dataset", () => {
         await evaluate(parse(brandContentQuery), { dataset, params: { brand } })
       ).get();
       const result = dropNulls(raw) as {
+        brand: unknown;
         pages: unknown[];
         navigation: unknown;
         siteSettings: unknown;
       };
 
+      const brandInfo = brandInfoSchema.parse(result.brand);
       const pages = result.pages.map((page) => pageSchema.parse(page));
       const navigation = navigationSchema.parse(result.navigation);
       const siteSettings = siteSettingsSchema.parse(result.siteSettings);
@@ -83,6 +90,7 @@ describe("brandContentQuery against the seed dataset", () => {
       expect(stripImages(pages)).toEqual(
         stripImages([...fixturePages].sort((a, b) => a.slug.localeCompare(b.slug))),
       );
+      expect(brandInfo).toEqual(brandInfoSchema.parse(fixtures.brand));
       expect(navigation).toEqual(navigationSchema.parse(fixtures.navigation));
       expect(siteSettings).toEqual(siteSettingsSchema.parse(fixtures.siteSettings));
     });

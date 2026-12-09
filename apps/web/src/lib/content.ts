@@ -10,10 +10,12 @@ import { BRAND_SLUGS, type BrandSlug } from "@/lib/brands";
 import { loadRawBrandContent, resolveReferences } from "@/lib/content/fixtures";
 import { fetchBrandContent } from "@/lib/content/sanity";
 import {
+  brandInfoSchema,
   navigationSchema,
   pageSchema,
   siteSettingsSchema,
   type BlockType,
+  type BrandInfo,
   type Navigation,
   type Page,
   type PageBlock,
@@ -21,6 +23,7 @@ import {
 } from "@/lib/content/schema";
 
 interface BrandContent {
+  brand: BrandInfo;
   pages: Page[];
   navigation: Navigation;
   siteSettings: SiteSettings;
@@ -52,6 +55,7 @@ async function parseBrand(brand: BrandSlug): Promise<BrandContent> {
   const raw = await fetchRaw(brand);
   const label = `${brand} (${contentSource})`;
   return {
+    brand: parse(`${label} brand`, brandInfoSchema, raw.brand),
     pages: raw.pages.map((page, i) => parse(`${label} page #${i}`, pageSchema, page)),
     navigation: parse(`${label} navigation`, navigationSchema, raw.navigation),
     siteSettings: parse(`${label} site settings`, siteSettingsSchema, raw.siteSettings),
@@ -66,6 +70,19 @@ function loadBrand(brand: BrandSlug): Promise<BrandContent> {
     cache.set(brand, content);
   }
   return content;
+}
+
+/** The brand's display name, edited in the CMS (the brand document). */
+export async function getBrandName(brand: BrandSlug): Promise<string> {
+  return (await loadBrand(brand)).brand.name;
+}
+
+/** Display names of every brand, for switchers and overviews. */
+export async function getBrandNames(): Promise<Record<BrandSlug, string>> {
+  const names = await Promise.all(
+    BRAND_SLUGS.map(async (slug) => [slug, await getBrandName(slug)]),
+  );
+  return Object.fromEntries(names) as Record<BrandSlug, string>;
 }
 
 export async function getPages(brand: BrandSlug): Promise<Page[]> {

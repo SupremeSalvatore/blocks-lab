@@ -15,6 +15,7 @@ type RawNavItem = RawLink & { children?: RawNavItem[] };
 type RawDoc = Record<string, unknown> & { _id: string; _type: string };
 
 export interface RawBrandContent {
+  brand: RawDoc;
   pages: RawDoc[];
   testimonials: RawDoc[];
   navigation: { items: RawNavItem[] };
@@ -37,12 +38,14 @@ export function loadRawBrandContent(brand: BrandSlug): RawBrandContent {
   const [navigation] = filesFor(brand, /\/navigation\.json$/);
   const [siteSettings] = filesFor(brand, /\/site-settings\.json$/);
   const [testimonials] = filesFor(brand, /\/testimonials\.json$/);
-  if (!navigation || !siteSettings || !testimonials) {
+  const [brandDoc] = filesFor(brand, /\/brand\.json$/);
+  if (!navigation || !siteSettings || !testimonials || !brandDoc) {
     throw new Error(
-      `Fixtures for "${brand}" need navigation.json, site-settings.json and testimonials.json`,
+      `Fixtures for "${brand}" need brand.json, navigation.json, site-settings.json and testimonials.json`,
     );
   }
   return {
+    brand: brandDoc as RawDoc,
     pages: filesFor(brand, /\/pages\/[^/]+\.json$/) as RawDoc[],
     testimonials: testimonials as RawDoc[],
     navigation: navigation as RawBrandContent["navigation"],
@@ -120,6 +123,7 @@ export function resolveReferences(brand: BrandSlug, raw: RawBrandContent) {
   const { _id, _type, brand: _brand, ...siteSettings } = raw.siteSettings;
 
   return {
+    brand: { name: raw.brand.name },
     pages,
     navigation: { items: raw.navigation.items.map(resolveNav) },
     siteSettings: walk(siteSettings),
