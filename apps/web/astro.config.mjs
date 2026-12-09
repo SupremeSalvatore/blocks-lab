@@ -40,14 +40,6 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
-      name: "IBM Plex Sans",
-      cssVariable: "--font-ibm-plex-sans",
-      provider: fontProviders.fontsource(),
-      weights: [400, 500, 600, 700],
-      styles: ["normal"],
-      fallbacks: ["system-ui", "sans-serif"],
-    },
-    {
       name: "Inter",
       cssVariable: "--font-inter",
       provider: fontProviders.fontsource(),

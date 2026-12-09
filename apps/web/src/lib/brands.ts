@@ -40,7 +40,7 @@ export const brands: Record<BrandSlug, Brand> = {
   nightjar: {
     slug: "nightjar",
     personality: "Nocturnal, bold, airy",
-    fonts: { heading: "--font-bricolage-grotesque", body: "--font-ibm-plex-sans" },
+    fonts: { heading: "--font-bricolage-grotesque", body: "--font-inter" },
   },
 };
 

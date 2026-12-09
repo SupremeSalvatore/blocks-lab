@@ -26,7 +26,7 @@
   --button-radius: 0rem;
 
   --font-heading: var(--font-bricolage-grotesque);
-  --font-body: var(--font-ibm-plex-sans);
+  --font-body: var(--font-inter);
 
   --section-spacing: clamp(5rem, 10vw, 9rem);
   --container-max: 76rem;
