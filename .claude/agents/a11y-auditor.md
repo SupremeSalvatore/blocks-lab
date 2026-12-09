@@ -1,6 +1,6 @@
 ---
 name: a11y-auditor
-description: Accessibility auditor that checks keyboard use, ARIA, focus and color contrast across all three brands, using the real built site. Use when asked for an accessibility check, before a release, or after changing tokens, layout or interactive components.
+description: Accessibility auditor that checks keyboard use, ARIA, focus and color contrast across every brand, using the real built site. Use when asked for an accessibility check, before a release, or after changing tokens, layout or interactive components.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

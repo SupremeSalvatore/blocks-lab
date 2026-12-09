@@ -1,0 +1,37 @@
+/* Nightjar Records: nocturnal, bold, airy. The only dark brand. Variables only,
+ * plus color-scheme so native UI (scrollbars, form controls) renders dark too. */
+[data-brand="nightjar"] {
+  color-scheme: dark;
+
+  --background: oklch(0.17 0.025 300);
+  --foreground: oklch(0.95 0.01 300);
+  --card: oklch(0.21 0.03 300);
+  --card-foreground: oklch(0.95 0.01 300);
+  --popover: oklch(0.21 0.03 300);
+  --popover-foreground: oklch(0.95 0.01 300);
+  --primary: oklch(0.72 0.17 28);
+  --primary-foreground: oklch(0.17 0.025 300);
+  --secondary: oklch(0.27 0.04 300);
+  --secondary-foreground: oklch(0.93 0.015 300);
+  --muted: oklch(0.24 0.03 300);
+  --muted-foreground: oklch(0.75 0.03 300);
+  --accent: oklch(0.3 0.08 25);
+  --accent-foreground: oklch(0.92 0.05 30);
+  --destructive: oklch(0.66 0.22 12);
+  --border: oklch(0.33 0.03 300);
+  --input: oklch(0.33 0.03 300);
+  --ring: oklch(0.8 0.14 28);
+
+  --radius: 0rem;
+  --button-radius: 0rem;
+
+  --font-heading: var(--font-bricolage-grotesque);
+  --font-body: var(--font-inter);
+
+  --section-spacing: clamp(5rem, 10vw, 9rem);
+  --container-max: 76rem;
+  --grid-cols-desktop: 3;
+  --grid-cols-wide: 3;
+  --grid-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --type-scale-ratio: 1.25;
+}

@@ -22,7 +22,7 @@ export const brand = defineType({
     defineField({
       name: "slug",
       type: "slug",
-      description: "Must match a theme file in the web app (northwind, volt, fern).",
+      description: "Must match a theme file in the web app (northwind, volt, fern, nightjar).",
       options: { source: "name", maxLength: 32 },
       validation: (rule) => rule.required(),
     }),

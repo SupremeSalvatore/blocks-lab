@@ -22,7 +22,7 @@ Before using an API you are unsure about (Astro, Sanity, Tailwind v4, bejamas/ui
 - `components/ui/` knows nothing about the CMS or brands. `components/blocks/` maps CMS data to `ui/` components.
 - No client JavaScript unless the component is genuinely interactive. No React/Vue islands without a written reason.
 - Every image has width and height. Only a possible LCP image gets `loading="eager"` and `fetchpriority="high"`.
-- Every new block needs: schema, preview, GROQ fragment, component, fixtures for all three brands, registration in `BlockRenderer.astro`.
+- Every new block needs: schema, preview, GROQ fragment, component, fixtures for every brand, registration in `BlockRenderer.astro`.
 - Never edit `sanity.types.ts` by hand; run `pnpm typegen`.
 - Schema changes that affect existing content require a migration in `apps/studio/migrations/`.
 - Never touch `.env*`, never print secrets, never `git push` or deploy.

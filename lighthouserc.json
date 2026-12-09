@@ -2,7 +2,12 @@
   "ci": {
     "collect": {
       "staticDistDir": "./apps/web/dist",
-      "url": ["http://localhost/northwind/", "http://localhost/volt/", "http://localhost/fern/"],
+      "url": [
+        "http://localhost/northwind/",
+        "http://localhost/volt/",
+        "http://localhost/fern/",
+        "http://localhost/nightjar/"
+      ],
       "numberOfRuns": 5
     },
     "assert": {

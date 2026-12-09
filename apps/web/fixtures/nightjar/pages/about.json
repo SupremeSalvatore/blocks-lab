@@ -1,0 +1,98 @@
+{
+  "_id": "nightjar-page-about",
+  "_type": "page",
+  "title": "About",
+  "slug": {
+    "current": "about"
+  },
+  "brand": {
+    "_ref": "brand-nightjar"
+  },
+  "seo": {
+    "title": "About Nightjar Records",
+    "description": "Nightjar started in a basement studio with one turntable and a rule: release only what we would play at 3 a.m."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "about-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "A label that keeps late hours",
+      "subheading": "Nightjar started in a basement studio with one turntable and a rule: release only what we would play at 3 a.m.",
+      "image": {
+        "src": "/images/nightjar/about.svg",
+        "alt": "Abstract coral sound waves rising across a dark violet background",
+        "width": 1200,
+        "height": 800
+      },
+      "layout": "centered"
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "about-values",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "What we stand by",
+      "features": [
+        {
+          "_key": "v1",
+          "icon": "heart",
+          "title": "Artists first",
+          "text": "Contracts are short, plain and end when the artist wants them to."
+        },
+        {
+          "_key": "v2",
+          "icon": "leaf",
+          "title": "Lighter pressings",
+          "text": "Recycled vinyl and plastic-free sleeves for every run."
+        },
+        {
+          "_key": "v3",
+          "icon": "shield",
+          "title": "Masters stay home",
+          "text": "Artists own their masters. We only license them."
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "about-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Heard after dark",
+      "testimonials": [
+        {
+          "_ref": "nightjar-testimonial-3"
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "about-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false
+      },
+      "heading": "Got a record that belongs at night?",
+      "text": "Demo submissions open on the first of every month.",
+      "cta": {
+        "label": "Send a demo",
+        "internal": {
+          "_ref": "nightjar-page-home"
+        }
+      },
+      "tone": "inverted"
+    }
+  ]
+}

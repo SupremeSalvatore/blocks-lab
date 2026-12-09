@@ -32,6 +32,14 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage-grotesque",
+      provider: fontProviders.fontsource(),
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+    {
       name: "Inter",
       cssVariable: "--font-inter",
       provider: fontProviders.fontsource(),

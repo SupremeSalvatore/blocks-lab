@@ -1,0 +1,241 @@
+{
+  "_id": "nightjar-page-home",
+  "_type": "page",
+  "title": "Home",
+  "slug": {
+    "current": "home"
+  },
+  "brand": {
+    "_ref": "brand-nightjar"
+  },
+  "seo": {
+    "title": "Nightjar Records: Music for the hours after midnight",
+    "description": "An independent vinyl label for slow, late-night music. Small pressing runs, fair splits, and every record mastered for the turntable."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "home-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Music for the hours after midnight",
+      "subheading": "An independent vinyl label for slow, late-night music. Small pressing runs, fair splits, and every record mastered for the turntable.",
+      "image": {
+        "src": "/images/nightjar/hero.svg",
+        "alt": "Coral vinyl record under a crescent moon on a deep violet night sky",
+        "width": 1200,
+        "height": 800
+      },
+      "primaryCta": {
+        "label": "Hear the new releases",
+        "external": "/nightjar/#releases"
+      },
+      "secondaryCta": {
+        "label": "About the label",
+        "internal": {
+          "_ref": "nightjar-page-about"
+        }
+      },
+      "layout": "split"
+    },
+    {
+      "_type": "logoCloud",
+      "_key": "home-logos",
+      "settings": {
+        "spacingTop": "none",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Pressed and distributed with",
+      "marquee": true,
+      "logos": [
+        {
+          "_key": "logo-orbitale",
+          "name": "Orbitale",
+          "image": {
+            "src": "/images/nightjar/logos/orbitale.svg",
+            "alt": "Orbitale",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-tessellate",
+          "name": "Tessellate",
+          "image": {
+            "src": "/images/nightjar/logos/tessellate.svg",
+            "alt": "Tessellate",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-quillfield",
+          "name": "Quillfield",
+          "image": {
+            "src": "/images/nightjar/logos/quillfield.svg",
+            "alt": "Quillfield",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-kestrel-labs",
+          "name": "Kestrel Labs",
+          "image": {
+            "src": "/images/nightjar/logos/kestrel-labs.svg",
+            "alt": "Kestrel Labs",
+            "width": 200,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "home-features",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "releases"
+      },
+      "heading": "How a Nightjar record is made",
+      "features": [
+        {
+          "_key": "f1",
+          "icon": "heart",
+          "title": "Signed by ear",
+          "text": "We sign artists from listening, not from follower counts."
+        },
+        {
+          "_key": "f2",
+          "icon": "zap",
+          "title": "Cut for vinyl",
+          "text": "Every release gets its own vinyl master, not a reused streaming file."
+        },
+        {
+          "_key": "f3",
+          "icon": "users",
+          "title": "Fair splits",
+          "text": "Artists keep half of every sale, from the first copy."
+        },
+        {
+          "_key": "f4",
+          "icon": "clock",
+          "title": "Small runs",
+          "text": "Pressings of 300 to 500 copies, repressed only when people ask."
+        },
+        {
+          "_key": "f5",
+          "icon": "globe",
+          "title": "Shipped worldwide",
+          "text": "Packed flat between card, with tracking to most countries."
+        },
+        {
+          "_key": "f6",
+          "icon": "sparkles",
+          "title": "Liner notes that matter",
+          "text": "Each sleeve tells the story of the night the record was made."
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "_key": "home-stats",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "stats": [
+        {
+          "_key": "s1",
+          "value": "42",
+          "label": "Records released"
+        },
+        {
+          "_key": "s2",
+          "value": "50%",
+          "label": "Artist share of every sale"
+        },
+        {
+          "_key": "s3",
+          "value": "300",
+          "label": "Copies in a first pressing"
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "home-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Heard after dark",
+      "testimonials": [
+        {
+          "_ref": "nightjar-testimonial-1"
+        },
+        {
+          "_ref": "nightjar-testimonial-2"
+        },
+        {
+          "_ref": "nightjar-testimonial-3"
+        }
+      ]
+    },
+    {
+      "_type": "faq",
+      "_key": "home-faq",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "faq"
+      },
+      "heading": "Before you drop the needle",
+      "items": [
+        {
+          "_key": "q1",
+          "question": "Is Nightjar a real record label?",
+          "answer": "No. Nightjar Records is a fictional brand created for this demo. The artists and releases are made up."
+        },
+        {
+          "_key": "q2",
+          "question": "Do you accept demo submissions?",
+          "answer": "In this fictional world: yes, once a month. We listen to every submission in full."
+        },
+        {
+          "_key": "q3",
+          "question": "Will sold-out records be repressed?",
+          "answer": "If enough people ask, we repress with the same master and a new sleeve color."
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "home-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false,
+        "anchor": "get-started"
+      },
+      "heading": "Turn the lights down. Press play.",
+      "text": "Join the listening list and hear each new release a week before it ships.",
+      "cta": {
+        "label": "Join the list",
+        "internal": {
+          "_ref": "nightjar-page-about"
+        }
+      },
+      "tone": "default"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "nightjar-siteSettings",
+  "_type": "siteSettings",
+  "brand": {
+    "_ref": "brand-nightjar"
+  },
+  "tagline": "Records for the hours after midnight. A fictional label created for the Block Lab demo.",
+  "footerLinks": [
+    {
+      "label": "Home",
+      "internal": {
+        "_ref": "nightjar-page-home"
+      }
+    },
+    {
+      "label": "About",
+      "internal": {
+        "_ref": "nightjar-page-about"
+      }
+    },
+    {
+      "label": "FAQ",
+      "external": "/nightjar/#faq"
+    },
+    {
+      "label": "All brands",
+      "external": "/"
+    }
+  ],
+  "social": [
+    {
+      "label": "Bandcamp",
+      "external": "https://example.com/nightjar/bandcamp"
+    },
+    {
+      "label": "Mastodon",
+      "external": "https://example.com/nightjar/mastodon"
+    }
+  ],
+  "announcement": {
+    "text": "Winter pressing run: pre-orders open until 20 December.",
+    "link": {
+      "label": "See the run",
+      "external": "/nightjar/#releases"
+    }
+  }
+}

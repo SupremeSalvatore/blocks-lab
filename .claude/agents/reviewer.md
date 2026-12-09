@@ -21,7 +21,7 @@ Start with `git diff HEAD` (and `git status` for new files). Read CLAUDE.md. The
 - `components/blocks/` maps content to `ui/`; no data fetching.
 - `sanity.types.ts` changed only via typegen (look for hand edits).
 
-**Blocks** (when a block is added or changed): Studio schema + preview SVG + GROQ fragment (relative imports) + zod schema + component + `BlockRenderer` case + fixtures for all three brands + `contract.ts` entry. List any missing piece.
+**Blocks** (when a block is added or changed): Studio schema + preview SVG + GROQ fragment (relative imports) + zod schema + component + `BlockRenderer` case + fixtures for every brand + `contract.ts` entry. List any missing piece.
 
 **Accessibility**: real `<button>`/`<a>` for interactions, visible focus, alt text required, heading order (one h1 per page), labels on landmarks/regions.
 
