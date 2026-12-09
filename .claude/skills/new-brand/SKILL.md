@@ -25,5 +25,5 @@ Inputs (ask if missing): name (fictional, never a real company), slug, personali
 8. **Verify** `pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e`.
    - The e2e density test in `tests/e2e/interactions.spec.ts` lists expected columns per brand: add the new one.
    - Open `/`, `/<slug>/`, `/lab/blocks` and `/lab/tokens`.
-9. **Sanity** (ask first, it writes to the dataset): `pnpm --filter @block-lab/studio seed:import`.
+9. **Sanity content before the code reaches `main`** (the production build fails for a brand without content). Ask first, it writes to the dataset: `pnpm --filter @block-lab/studio seed:import --brand <slug>`. It only creates missing documents; never use `--replace` or `--all` unless the user asks to reset content.
 10. **Report** files changed, contrast results, test results, and the dataset step if not done.

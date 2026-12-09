@@ -3,9 +3,9 @@
 The site is static. Cloudflare serves `apps/web/dist` from an assets-only Worker ([ADR 0006](decisions/0006-cloudflare-workers-static-assets.md)). Cloudflare builds it from GitHub, and Sanity triggers a rebuild on publish.
 
 ```
-push to main ──► Workers Builds: pnpm install → build → wrangler deploy ──► block-lab.<account>.workers.dev
+push to main ──► Workers Builds: pnpm install → build → wrangler deploy ──► blocks-lab.milosposkuricakg.workers.dev
 Sanity publish ──► webhook ──► deploy hook ──┘
-pull request ──► GitHub Actions: CI + Lighthouse (checks only, never deploys)
+pull request ──► GitHub Actions: CI + Lighthouse ──► must be green to merge into main
 ```
 
 These steps are done by a person in the Cloudflare and Sanity dashboards. Claude does not push or deploy (CLAUDE.md).
@@ -25,13 +25,13 @@ CI (`ci.yml`) and Lighthouse (`lighthouse.yml`) run on every push and pull reque
 
 Cloudflare dashboard → **Workers & Pages** → **Create application** → **Import a repository** → GitHub → pick the repo.
 
-| Setting           | Value                                               |
-| ----------------- | --------------------------------------------------- |
-| Project name      | `block-lab` (must equal `name` in `wrangler.jsonc`) |
-| Production branch | `main`                                              |
-| Root directory    | empty (repo root, where `wrangler.jsonc` lives)     |
-| Build command     | `pnpm --filter @block-lab/web build`                |
-| Deploy command    | `npx wrangler deploy` (default)                     |
+| Setting           | Value                                                |
+| ----------------- | ---------------------------------------------------- |
+| Project name      | `blocks-lab` (must equal `name` in `wrangler.jsonc`) |
+| Production branch | `main`                                               |
+| Root directory    | empty (repo root, where `wrangler.jsonc` lives)      |
+| Build command     | `pnpm --filter @block-lab/web build`                 |
+| Deploy command    | `npx wrangler deploy` (default)                      |
 
 Build variables: none are required. The Sanity project ID and dataset are public and default to `f24dw9q3` / `production` in `apps/web/src/lib/sanity/config.ts`. Add `PUBLIC_SANITY_PROJECT_ID` / `PUBLIC_SANITY_DATASET` only to point at another project.
 
@@ -58,9 +58,36 @@ Cloudflare de-duplicates: a second POST while a build is still queued returns th
 
 Builds read the Sanity API directly, not its CDN, so a rebuild right after a publish sees the new content ([ADR 0004](decisions/0004-ssg-with-webhook-rebuilds.md)).
 
-## 4. Studio CORS
+## 4. Studio hosting and CORS
 
-For a deployed Studio (`sanity deploy`, e.g. `block-lab.sanity.studio`) nothing extra is needed. For any other Studio host, add its origin under **API → CORS origins** with credentials allowed. `http://localhost:3333` is already there.
+CORS is Sanity's list of browser origins allowed to call its API **from a browser**. Only the Studio does that (it loads and saves content as you edit). The website does not: it reads Sanity at build time on Cloudflare's build servers, and images are plain `<img>` tags on `cdn.sanity.io`. So the site's URL does **not** need a CORS entry.
+
+| Studio runs at                                                                | CORS                                                  |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `http://localhost:3333` (`pnpm dev`)                                          | already allowed                                       |
+| `<name>.sanity.studio` (`pnpm --filter @block-lab/studio exec sanity deploy`) | allowed automatically                                 |
+| anywhere else (own domain)                                                    | add it under **API → CORS origins**, with credentials |
+
+Deploy the Studio when someone other than you edits content; otherwise it only exists while `pnpm dev` runs. Re-run `sanity deploy` after schema changes so editors get the new fields.
+
+## 5. Only green code reaches production
+
+Cloudflare deploys whatever lands on `main`, so `main` is protected on GitHub:
+
+- Changes go through a pull request; direct pushes to `main` are rejected (admins included).
+- The PR can only merge when **Typecheck, lint, unit, e2e, budgets** and **Performance budget (mobile, every brand)** are green, on a branch that is up to date with `main`.
+
+Day to day:
+
+```bash
+git switch -c my-change          # work on a branch
+git push -u origin my-change
+gh pr create --fill              # CI + Lighthouse run on the PR
+gh pr merge --squash --delete-branch   # after the checks are green → Cloudflare deploys main
+git switch main && git pull
+```
+
+Content is separate: Studio → Publish → webhook → rebuild of `main`. It never goes through git.
 
 ## Try the Cloudflare runtime locally
 

@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 // Fonts are downloaded at build time and served from this site (no third-party requests).
 // Each font gets a CSS variable; brand files map those to --font-heading / --font-body.
 export default defineConfig({
-  site: "https://block-lab.example",
+  site: "https://blocks-lab.milosposkuricakg.workers.dev",
   fonts: [
     {
       name: "Merriweather",

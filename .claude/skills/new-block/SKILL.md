@@ -31,4 +31,4 @@ Start in plan mode and list the files below in the plan. Adding a block touches 
     - `pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e`
     - `pnpm test` proves the GROQ fragment returns the fixture content.
     - Open `/lab/blocks/#lab-<camel>` and check all three brands at desktop and mobile widths.
-11. **Report**: list every file created or changed, test results (including failures), and anything left for the human (e.g. "run `pnpm seed:import` to add it to the dataset").
+11. **Report**: list every file created or changed, test results (including failures), and anything left for the human (e.g. "add the block to pages in the Studio"; `seed:import` without `--replace` won't touch existing pages).

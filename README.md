@@ -15,6 +15,19 @@ And a fourth one, about process:
 
 All brands in this project are fictional. No client code, content or assets are used.
 
+**Live demo:** [blocks-lab.milosposkuricakg.workers.dev](https://blocks-lab.milosposkuricakg.workers.dev/)
+
+| Page                      | Link                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand picker              | [/](https://blocks-lab.milosposkuricakg.workers.dev/)                                                                                                 |
+| Northwind Coffee          | [/northwind/](https://blocks-lab.milosposkuricakg.workers.dev/northwind/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/northwind/about/) |
+| Volt Fintech              | [/volt/](https://blocks-lab.milosposkuricakg.workers.dev/volt/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/volt/about/)                |
+| Fern Health               | [/fern/](https://blocks-lab.milosposkuricakg.workers.dev/fern/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/fern/about/)                |
+| Every block × every brand | [/lab/blocks](https://blocks-lab.milosposkuricakg.workers.dev/lab/blocks/)                                                                            |
+| Tokens side by side       | [/lab/tokens](https://blocks-lab.milosposkuricakg.workers.dev/lab/tokens/)                                                                            |
+
+Content comes from Sanity; publishing in the Studio rebuilds the site in about a minute. See [docs/deployment.md](docs/deployment.md).
+
 ---
 
 ## Table of contents
@@ -40,11 +53,11 @@ All brands in this project are fictional. No client code, content or assets are 
 
 Three fictional brands share one codebase and one content model. They differ only in **tokens** and **content**.
 
-| Brand                | Personality      | Primary       | Type                          | Radius | Layout density                                 |
-| -------------------- | ---------------- | ------------- | ----------------------------- | ------ | ---------------------------------------------- |
-| **Northwind Coffee** | Warm, editorial  | Roasted amber | Serif headings (Merriweather) | Soft   | Airy: 3-column grids, generous section spacing |
-| **Volt Fintech**     | Sharp, technical | Electric blue | Grotesk (Space Grotesk)       | Sharp  | Dense: 4-column grids, tight spacing           |
-| **Fern Health**      | Calm, friendly   | Sage green    | Rounded sans (Montserrat)     | Pill   | Balanced: 2–3 columns, large type              |
+| Brand                                                                              | Personality      | Primary       | Type                          | Radius | Layout density                                 |
+| ---------------------------------------------------------------------------------- | ---------------- | ------------- | ----------------------------- | ------ | ---------------------------------------------- |
+| [**Northwind Coffee**](https://blocks-lab.milosposkuricakg.workers.dev/northwind/) | Warm, editorial  | Roasted amber | Serif headings (Merriweather) | Soft   | Airy: 3-column grids, generous section spacing |
+| [**Volt Fintech**](https://blocks-lab.milosposkuricakg.workers.dev/volt/)          | Sharp, technical | Electric blue | Grotesk (Space Grotesk)       | Sharp  | Dense: 4-column grids, tight spacing           |
+| [**Fern Health**](https://blocks-lab.milosposkuricakg.workers.dev/fern/)           | Calm, friendly   | Sage green    | Rounded sans (Montserrat)     | Pill   | Balanced: 2–3 columns, large type              |
 
 The brand switcher in the header flips between them live. Same HTML, same components, different CSS variables.
 
@@ -460,7 +473,7 @@ USE_FIXTURES=true pnpm dev
 
 # Option B: with Sanity
 pnpm --filter @block-lab/studio exec sanity login   # once
-pnpm --filter @block-lab/studio seed:import         # first time only: fixtures → dataset
+pnpm --filter @block-lab/studio seed:import --all   # first time only: fixtures → dataset (never overwrites)
 pnpm dev                                            # web on :4321, studio on :3333
 ```
 
