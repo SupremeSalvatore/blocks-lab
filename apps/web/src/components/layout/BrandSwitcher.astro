@@ -1,10 +1,11 @@
 ---
-import { brandList, type BrandSlug } from "@/lib/brands";
-import { getBrandNames, getPage } from "@/lib/content";
+import type { BrandSlug } from "@/lib/brands";
+import { getBrandNames, getLiveBrands, getPage } from "@/lib/content";
 import { pagePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const brandNames = await getBrandNames();
+const liveBrands = await getLiveBrands();
 
 interface Props {
   current: BrandSlug;
@@ -15,7 +16,7 @@ interface Props {
 
 const { current, slug = "home", class: className = "" } = Astro.props;
 const links = await Promise.all(
-  brandList.map(async (brand) => ({
+  liveBrands.map(async (brand) => ({
     ...brand,
     href: pagePath(brand.slug, (await getPage(brand.slug, slug)) ? slug : "home"),
   })),

@@ -2,10 +2,11 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Container } from "@/components/ui/container";
 import BlockRenderer from "@/components/BlockRenderer.astro";
-import { brandList, brands } from "@/lib/brands";
-import { getBrandNames, getBlockExamples } from "@/lib/content";
+import { brands } from "@/lib/brands";
+import { getBrandNames, getBlockExamples, getLiveBrands } from "@/lib/content";
 
 const brandNames = await getBrandNames();
+const liveBrands = await getLiveBrands();
 
 const examples = await getBlockExamples();
 ---
@@ -41,7 +42,7 @@ const examples = await getBlockExamples();
         </h2>
       </Container>
       <div class="mt-6 grid gap-6 px-gutter 2xl:grid-cols-3">
-        {brandList.map((brand) => {
+        {liveBrands.map((brand) => {
           const block = perBrand.get(brand.slug);
           return (
             <div

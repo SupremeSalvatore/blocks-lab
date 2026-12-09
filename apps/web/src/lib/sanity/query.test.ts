@@ -96,3 +96,28 @@ describe("brandContentQuery against the seed dataset", () => {
     });
   }
 });
+
+describe("brand Live switch", () => {
+  const liveFor = async (live: boolean | undefined) => {
+    const withLive = dataset.map((doc) => {
+      if (doc._id !== "brand-nightjar") return doc;
+      const { live: _, ...rest } = doc;
+      return live === undefined ? rest : { ...rest, live };
+    });
+    const result = await (
+      await evaluate(parse(brandContentQuery), {
+        dataset: withLive,
+        params: { brand: "nightjar" },
+      })
+    ).get();
+    return brandInfoSchema.parse(dropNulls(result.brand)).live;
+  };
+
+  it("is on when the field is missing (existing documents)", async () => {
+    expect(await liveFor(undefined)).toBe(true);
+  });
+  it("follows the field when it is set", async () => {
+    expect(await liveFor(true)).toBe(true);
+    expect(await liveFor(false)).toBe(false);
+  });
+});

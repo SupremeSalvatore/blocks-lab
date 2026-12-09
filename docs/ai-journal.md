@@ -130,3 +130,11 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - e2e: the first run had 4 failures that were Playwright trace-file I/O errors (ENOENT on trace zips), not assertions. Two reruns: 60 passed, 2 skipped. Lighthouse not run locally; CI runs it per brand.
 - **Not done:** Sanity content for `nightjar`. The production build fails without it, so `seed:import --brand nightjar` must run before merging (writes to the dataset, needs the user's OK).
 - **First ship failed Lighthouse** (PR #5): Nightjar's mobile CLS was 0.104 against a 0.1 budget, in all 5 runs, on Linux CI only (0 on macOS, with or without throttling). The hero image moved after the late, non-preloaded IBM Plex Sans files swapped in. Couldn't reproduce locally, so the body font was switched to Inter (already used by Volt and Northwind, which pass on CI). Heading stays Bricolage Grotesque. Verified by the next CI run, not locally.
+
+### Follow-up: a Live switch per brand
+
+- **Asked:** a way to take a whole brand offline. Unpublishing the brand document failed: its 7 documents still reference it (strong references). Even if it had worked, the build would have failed, because the code still lists the brand and a brand without content fails the build on purpose.
+- **Built:** a **Live** boolean on the brand document (default on). The query projects `coalesce(live, true)`, so existing brand documents count as on and need no migration (nothing becomes invalid). `getLiveBrands()` in `lib/content.ts` is the one list that routes, the landing page, the brand switcher, the re-skin bar and both lab pages use. A brand that's off gets no pages (404). Fonts and the Volt-styled shell pages are unchanged.
+- **Tests:** the real GROQ query runs against the seed with `live` missing, true and false (groq-js); unit tests for `keepLive`; e2e routes skip fixture brands with `"live": false`.
+- **Verified by hand:** with Nightjar's fixture set to off, the build had 10 pages instead of 12, `/nightjar/` returned 404, and the landing page said "3 brands". Neither switcher showed Nightjar. The fixture was reverted. The visual baselines still match.
+- **Not done:** flipping the switch in the real Studio. The field appears in the local Studio (`pnpm dev`) once this is merged, and in a hosted Studio after `sanity deploy`.

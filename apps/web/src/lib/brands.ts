@@ -46,6 +46,14 @@ export const brands: Record<BrandSlug, Brand> = {
 
 export const brandList: Brand[] = BRAND_SLUGS.map((slug) => brands[slug]);
 
+/** Brands whose brand document is switched on in the CMS. A missing value counts as on. */
+export function keepLive<T extends { slug: BrandSlug }>(
+  list: readonly T[],
+  live: Partial<Record<BrandSlug, boolean>>,
+): T[] {
+  return list.filter((brand) => live[brand.slug] !== false);
+}
+
 export function isBrandSlug(value: string | undefined): value is BrandSlug {
   return BRAND_SLUGS.includes(value as BrandSlug);
 }

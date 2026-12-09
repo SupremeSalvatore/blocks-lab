@@ -63,6 +63,8 @@ Four fictional brands share one codebase and one content model. They differ only
 
 The brand switcher in the header links to the same page in each brand. The **Re-skin this page** bar in the footer swaps them live on the same HTML: same components, different CSS variables.
 
+**Turning a brand off.** Each brand document in the Studio has a **Live** switch. Switch it off and publish: the webhook rebuilds the site without that brand (no pages, not on the landing page, in the switchers or the lab pages). Its content stays published, so switching it back on restores it exactly. Unpublishing the brand document instead is blocked by Sanity, because its pages and settings still reference it.
+
 ---
 
 ## Tech stack

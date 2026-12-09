@@ -123,7 +123,7 @@ export function resolveReferences(brand: BrandSlug, raw: RawBrandContent) {
   const { _id, _type, brand: _brand, ...siteSettings } = raw.siteSettings;
 
   return {
-    brand: { name: raw.brand.name },
+    brand: { name: raw.brand.name, live: raw.brand.live ?? true },
     pages,
     navigation: { items: raw.navigation.items.map(resolveNav) },
     siteSettings: walk(siteSettings),

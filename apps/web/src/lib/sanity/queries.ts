@@ -14,7 +14,7 @@ import { testimonialsFragment } from "../../components/blocks/testimonials/testi
 import { linkFragment } from "./fragments";
 
 export const brandContentQuery = defineQuery(`{
-  "brand": *[_type == "brand" && slug.current == $brand][0]{ name },
+  "brand": *[_type == "brand" && slug.current == $brand][0]{ name, "live": coalesce(live, true) },
   "pages": *[_type == "page" && brand->slug.current == $brand && defined(slug.current)] | order(slug.current asc) {
     _id,
     title,

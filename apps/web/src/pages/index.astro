@@ -10,12 +10,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { brandList, brands } from "@/lib/brands";
+import { brands } from "@/lib/brands";
 import { pagePath } from "@/lib/routes";
-import { getBrandNames } from "@/lib/content";
+import { getBrandNames, getLiveBrands } from "@/lib/content";
 
 const brandNames = await getBrandNames();
-const brandCount = brandList.length;
+const liveBrands = await getLiveBrands();
+const brandCount = liveBrands.length;
 ---
 
 <BaseLayout
@@ -36,7 +37,7 @@ const brandCount = brandList.length;
     </header>
 
     <ul class="grid gap-grid md:grid-cols-3" aria-label="Brands">
-      {brandList.map((brand) => (
+      {liveBrands.map((brand) => (
         <li data-brand={brand.slug} class="flex bg-transparent">
           <Card class="w-full bg-background text-foreground">
             <CardHeader>
