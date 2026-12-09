@@ -20,7 +20,8 @@ export default defineConfig({
   webServer: {
     command: `pnpm --filter @block-lab/web build && pnpm --filter @block-lab/web preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
-    env: { USE_FIXTURES: "true" },
+    // Fixtures by default; `USE_FIXTURES=false pnpm test:e2e` runs the suite against the Sanity dataset.
+    env: { USE_FIXTURES: process.env.USE_FIXTURES ?? "true" },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

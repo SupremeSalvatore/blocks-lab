@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "typegen": "sanity schema extract --enforce-required-fields && sanity typegen generate",
     "seed:build": "node scripts/build-seed.ts",
-    "seed:import": "pnpm seed:build && sanity dataset import seed/seed.ndjson production --replace"
+    "seed:import": "pnpm seed:build && sanity dataset import seed/seed.ndjson --dataset production --replace"
   },
   "dependencies": {
     "@block-lab/content-model": "workspace:*",

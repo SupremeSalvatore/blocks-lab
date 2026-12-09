@@ -5,14 +5,16 @@
       "name": "web",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@block-lab/web", "dev"],
-      "env": { "USE_FIXTURES": "true" },
       "port": 4321
     },
     {
-      "name": "web-sanity",
+      "name": "web-fixtures",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@block-lab/web", "dev", "--port", "4323"],
-      "port": 4323
+      "runtimeArgs": ["--filter", "@block-lab/web", "dev"],
+      "env": {
+        "USE_FIXTURES": "true"
+      },
+      "port": 4321
     },
     {
       "name": "studio",

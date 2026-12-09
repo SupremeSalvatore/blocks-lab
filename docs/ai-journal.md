@@ -38,3 +38,9 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - **Not done yet:** importing the seed into the dataset. That needs `sanity login` and writes to the dataset, so it waits for the user.
 - **Rule added to CLAUDE.md:** none.
 - **Results:** `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm test` ✓ (3), `pnpm test:e2e` ✓ (48 passed, 2 skipped), Studio build ✓. A plain `pnpm build` against Sanity fails on purpose until the dataset is seeded, with a message that says so.
+
+### Follow-up: seeding the dataset
+
+- The user ran `sanity login` in the terminal. A Studio sign-in in the browser does not log in the CLI. I imported the seed with their go-ahead: 24 documents and 14 images.
+- **Caught by a real build:** the first build against the seeded dataset still saw no content for one brand. The client used the API CDN (`useCdn: true`), which kept serving the empty answer cached from a build before the import. In production this means a webhook-triggered rebuild right after a publish could ship stale content. Builds now read from the live API (`useCdn: false`). The model's first choice ("static build, so the CDN is fine") sounded right and was wrong. The real build proved it.
+- `USE_FIXTURES=false pnpm test:e2e` now runs the whole e2e + axe suite against live Sanity content: 48 passed.
