@@ -1,0 +1,40 @@
+{
+  "_id": "nightjar-navigation",
+  "_type": "navigation",
+  "brand": {
+    "_ref": "brand-nightjar"
+  },
+  "items": [
+    {
+      "_key": "n1",
+      "label": "Home",
+      "internal": {
+        "_ref": "nightjar-page-home"
+      }
+    },
+    {
+      "_key": "n2",
+      "label": "Releases",
+      "external": "/nightjar/#releases"
+    },
+    {
+      "_key": "n3",
+      "label": "About",
+      "internal": {
+        "_ref": "nightjar-page-about"
+      },
+      "children": [
+        {
+          "_key": "n3a",
+          "label": "FAQ",
+          "external": "/nightjar/#faq"
+        },
+        {
+          "_key": "n3b",
+          "label": "Demo submissions",
+          "external": "https://example.com/nightjar/demos"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "nightjar-testimonial-1",
+    "_type": "testimonial",
+    "quote": "They listened to the rough mixes at 2 a.m. and called me before sunrise. Nobody else did that.",
+    "author": "Ines Vako",
+    "role": "Artist"
+  },
+  {
+    "_id": "nightjar-testimonial-2",
+    "_type": "testimonial",
+    "quote": "The pressing sounds warmer than the master. I did not think that was possible.",
+    "author": "Tomasz Rell",
+    "role": "Collector"
+  },
+  {
+    "_id": "nightjar-testimonial-3",
+    "_type": "testimonial",
+    "quote": "Fifty-fifty splits and a contract I could read in ten minutes.",
+    "author": "Dara Okonkwo",
+    "role": "Producer",
+    "company": "Nightjar Records"
+  }
+]

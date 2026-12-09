@@ -53,5 +53,5 @@ test("brand tokens change layout density, not just color", async ({ page, isMobi
       .first()
       .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   }
-  expect(columns).toEqual({ fern: 3, northwind: 3, volt: 4 });
+  expect(columns).toEqual({ fern: 3, nightjar: 3, northwind: 3, volt: 4 });
 });

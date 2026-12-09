@@ -15,6 +15,7 @@
 @import "./brands/northwind.css";
 @import "./brands/volt.css";
 @import "./brands/fern.css";
+@import "./brands/nightjar.css";
 
 @custom-variant dark (&:is(.dark *));
 

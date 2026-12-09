@@ -15,10 +15,11 @@ import { pagePath } from "@/lib/routes";
 import { getBrandNames } from "@/lib/content";
 
 const brandNames = await getBrandNames();
+const brandCount = brandList.length;
 ---
 
 <BaseLayout
-  title="Block Lab: one content model, three brands"
+  title={`Block Lab: one content model, ${brandCount} brands`}
   description="A demo of a multi-brand marketing site built with Astro, Sanity, Tailwind v4 and bejamas/ui."
   brand={brands.volt}
 >
@@ -26,7 +27,7 @@ const brandNames = await getBrandNames();
     <header class="flex max-w-prose flex-col gap-4">
       <p class="text-sm font-semibold tracking-wide text-primary uppercase">Block Lab</p>
       <h1 class="text-display font-bold">
-        One content model. Three brands. Zero duplicated components.
+        One content model. {brandCount} brands. Zero duplicated components.
       </h1>
       <p class="text-lead text-muted-foreground">
         Every brand below renders the same components from the same block types. They differ only in

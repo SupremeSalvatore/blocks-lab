@@ -1,6 +1,6 @@
 # Block Lab
 
-> One content model. Three brands. Zero duplicated components.
+> One content model. Four brands. Zero duplicated components.
 > A small, honest demo of how a multi-brand marketing site can be built with **Astro**, **Sanity**, **Tailwind v4** and **bejamas/ui**, and how it was built with **Claude Code** as a pair programmer.
 
 Block Lab is a showcase project, not a product. It answers three questions in working code:
@@ -23,6 +23,7 @@ All brands in this project are fictional. No client code, content or assets are 
 | Northwind Coffee          | [/northwind/](https://blocks-lab.milosposkuricakg.workers.dev/northwind/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/northwind/about/) |
 | Volt Fintech              | [/volt/](https://blocks-lab.milosposkuricakg.workers.dev/volt/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/volt/about/)                |
 | Fern Health               | [/fern/](https://blocks-lab.milosposkuricakg.workers.dev/fern/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/fern/about/)                |
+| Nightjar Records          | [/nightjar/](https://blocks-lab.milosposkuricakg.workers.dev/nightjar/) · [about](https://blocks-lab.milosposkuricakg.workers.dev/nightjar/about/)    |
 | Every block × every brand | [/lab/blocks](https://blocks-lab.milosposkuricakg.workers.dev/lab/blocks/)                                                                            |
 | Tokens side by side       | [/lab/tokens](https://blocks-lab.milosposkuricakg.workers.dev/lab/tokens/)                                                                            |
 
@@ -51,13 +52,14 @@ Content comes from Sanity; publishing in the Studio rebuilds the site in about a
 
 ## Demo brands
 
-Three fictional brands share one codebase and one content model. They differ only in **tokens** and **content**.
+Four fictional brands share one codebase and one content model. They differ only in **tokens** and **content**.
 
-| Brand                                                                              | Personality      | Primary       | Type                          | Radius             | Layout density                                 |
-| ---------------------------------------------------------------------------------- | ---------------- | ------------- | ----------------------------- | ------------------ | ---------------------------------------------- |
-| [**Northwind Coffee**](https://blocks-lab.milosposkuricakg.workers.dev/northwind/) | Warm, editorial  | Roasted amber | Serif headings (Merriweather) | Soft               | Airy: 3-column grids, generous section spacing |
-| [**Volt Fintech**](https://blocks-lab.milosposkuricakg.workers.dev/volt/)          | Sharp, technical | Electric blue | Grotesk (Space Grotesk)       | Sharp              | Dense: 3–4-column grids, tight spacing         |
-| [**Fern Health**](https://blocks-lab.milosposkuricakg.workers.dev/fern/)           | Calm, friendly   | Sage green    | Geometric sans (Montserrat)   | Soft, pill buttons | Balanced: 2–3 columns, large type              |
+| Brand                                                                              | Personality      | Primary                                              | Type                                                       | Radius             | Layout density                                 |
+| ---------------------------------------------------------------------------------- | ---------------- | ---------------------------------------------------- | ---------------------------------------------------------- | ------------------ | ---------------------------------------------- |
+| [**Northwind Coffee**](https://blocks-lab.milosposkuricakg.workers.dev/northwind/) | Warm, editorial  | Roasted amber                                        | Serif headings (Merriweather)                              | Soft               | Airy: 3-column grids, generous section spacing |
+| [**Volt Fintech**](https://blocks-lab.milosposkuricakg.workers.dev/volt/)          | Sharp, technical | Electric blue                                        | Grotesk (Space Grotesk)                                    | Sharp              | Dense: 3–4-column grids, tight spacing         |
+| [**Fern Health**](https://blocks-lab.milosposkuricakg.workers.dev/fern/)           | Calm, friendly   | Sage green                                           | Geometric sans (Montserrat)                                | Soft, pill buttons | Balanced: 2–3 columns, large type              |
+| [**Nightjar Records**](https://blocks-lab.milosposkuricakg.workers.dev/nightjar/)  | Nocturnal, bold  | Hot coral on near-black violet (the only dark theme) | Grotesk headings (Bricolage Grotesque), IBM Plex Sans body | Square             | Airy: 3-column grids, generous section spacing |
 
 The brand switcher in the header links to the same page in each brand. The **Re-skin this page** bar in the footer swaps them live on the same HTML: same components, different CSS variables.
 
@@ -321,6 +323,7 @@ Components only ever read **semantic** tokens. Brands only ever set them.
 @import "./brands/northwind.css";
 @import "./brands/volt.css";
 @import "./brands/fern.css";
+@import "./brands/nightjar.css";
 
 @theme inline {
   --font-heading: var(--font-heading, var(--font-sans));
@@ -413,7 +416,7 @@ This section is the real story of how the project was built: what worked, what d
 
 | Skill              | What it does                                                                                                                                                | Why it exists                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `new-block`        | Creates the Sanity schema, block preview, GROQ fragment, Astro component, fixtures for all three brands, and registers it in `BlockRenderer` and the Studio | Adding a block touches a dozen files. Doing it by hand, I'd forget one. |
+| `new-block`        | Creates the Sanity schema, block preview, GROQ fragment, Astro component, fixtures for every brand, and registers it in `BlockRenderer` and the Studio      | Adding a block touches a dozen files. Doing it by hand, I'd forget one. |
 | `new-brand`        | Takes a name, primary color, heading/body fonts and density; generates the brand CSS file, checks AA contrast, registers fonts and the brand, adds fixtures | Proves "a new brand is a config change, not a code change"              |
 | `perf-audit`       | Runs Lighthouse for each brand, reads the results, and returns ranked fixes per metric with the file to change                                              | Turns "the score dropped" into a concrete list                          |
 | `schema-migration` | Writes a migration, dry-runs it (no writes), applies only after a backup and approval, documents it in `docs/decisions/`                                    | Schema changes are where headless projects quietly break                |
@@ -423,7 +426,7 @@ Excerpt from `.claude/skills/new-block/SKILL.md` (11 steps in full):
 ```markdown
 ---
 name: new-block
-description: Scaffold a new page-builder block end to end (Sanity schema, block preview, GROQ fragment, Astro component, fixtures for all three brands, registration, tests). Use when asked to add, create or scaffold a block or section type.
+description: Scaffold a new page-builder block end to end (Sanity schema, block preview, GROQ fragment, Astro component, fixtures for every brand, registration, tests). Use when asked to add, create or scaffold a block or section type.
 ---
 
 # New block

@@ -1,6 +1,6 @@
 ---
 name: new-block
-description: Scaffold a new page-builder block end to end (Sanity schema, block preview, GROQ fragment, Astro component, fixtures for all three brands, registration, tests). Use when asked to add, create or scaffold a block or section type.
+description: Scaffold a new page-builder block end to end (Sanity schema, block preview, GROQ fragment, Astro component, fixtures for every brand, registration, tests). Use when asked to add, create or scaffold a block or section type.
 ---
 
 # New block
@@ -30,5 +30,5 @@ Start in plan mode and list the files below in the plan. Adding a block touches 
 10. **Verify**:
     - `pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e`
     - `pnpm test` proves the GROQ fragment returns the fixture content.
-    - Open `/lab/blocks/#lab-<camel>` and check all three brands at desktop and mobile widths.
+    - Open `/lab/blocks/#lab-<camel>` and check every brand at desktop and mobile widths.
 11. **Report**: list every file created or changed, test results (including failures), and anything left for the human (e.g. "add the block to pages in the Studio"; `seed:import` without `--replace` won't touch existing pages).

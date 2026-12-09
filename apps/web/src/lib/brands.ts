@@ -10,7 +10,7 @@ import type { ComponentProps } from "astro/types";
 /** CSS variables declared in astro.config.mjs `fonts`. Typed, so a typo fails the build. */
 export type FontVariable = ComponentProps<typeof Font>["cssVariable"];
 
-export const BRAND_SLUGS = ["northwind", "volt", "fern"] as const;
+export const BRAND_SLUGS = ["northwind", "volt", "fern", "nightjar"] as const;
 export type BrandSlug = (typeof BRAND_SLUGS)[number];
 
 export interface Brand {
@@ -36,6 +36,11 @@ export const brands: Record<BrandSlug, Brand> = {
     slug: "fern",
     personality: "Calm, friendly, balanced",
     fonts: { heading: "--font-montserrat", body: "--font-montserrat" },
+  },
+  nightjar: {
+    slug: "nightjar",
+    personality: "Nocturnal, bold, airy",
+    fonts: { heading: "--font-bricolage-grotesque", body: "--font-ibm-plex-sans" },
   },
 };
 
