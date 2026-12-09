@@ -13,9 +13,15 @@ export interface BrandRoute {
   path: string;
 }
 
+/** Brands switched off with `"live": false` in brand.json are not built, so not tested. */
+const isLive = (brand: string) =>
+  (JSON.parse(readFileSync(join(fixturesDir, brand, "brand.json"), "utf8")) as { live?: boolean })
+    .live !== false;
+
 export const brandSlugs = readdirSync(fixturesDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
+  .filter(isLive)
   .sort();
 
 export const brandRoutes: BrandRoute[] = brandSlugs.flatMap((brand) =>

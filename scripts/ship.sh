@@ -39,6 +39,20 @@ echo "→ Auto-merge on: #$pr merges by itself when CI and Lighthouse are green;
 $wait || exit 0
 
 echo "→ Waiting for checks (Ctrl+C stops waiting; auto-merge stays on)"
+# GitHub needs a few seconds after a push to register the new runs. Until then
+# `gh pr checks` reports "no checks" (or the previous push's results), so wait
+# until checks exist for the commit just pushed.
+head=$(git rev-parse HEAD)
+checks_registered() {
+  [[ "$(gh pr view "$pr" --json headRefOid --jq .headRefOid)" == "$head" ]] || return 1
+  # Required checks that belong to this commit and haven't finished are "pending".
+  gh pr checks "$pr" --required --json state --jq '.[].state' 2>/dev/null | grep -q .
+}
+for _ in $(seq 1 30); do
+  checks_registered && break
+  sleep 3
+done
+
 if ! gh pr checks "$pr" --watch --required --interval 15; then
   echo "✗ A required check failed. Nothing was merged. Details: gh pr checks $pr" >&2
   exit 1

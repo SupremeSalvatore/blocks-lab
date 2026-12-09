@@ -68,7 +68,7 @@ CORS is Sanity's list of browser origins allowed to call its API **from a browse
 | `<name>.sanity.studio` (`pnpm --filter @block-lab/studio exec sanity deploy`) | allowed automatically                                 |
 | anywhere else (own domain)                                                    | add it under **API → CORS origins**, with credentials |
 
-Deploy the Studio when someone other than you edits content; otherwise it only exists while `pnpm dev` runs. Re-run `sanity deploy` after schema changes so editors get the new fields.
+Deploy the Studio when someone other than you edits content; otherwise it only exists while `pnpm dev` runs. Re-run `sanity deploy` after schema changes so editors get the new fields (for example the brand's **Live** switch).
 
 ## 5. Only green code reaches production
 

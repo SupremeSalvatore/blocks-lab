@@ -149,6 +149,8 @@ export const pageBlockSchema = z.discriminatedUnion("_type", [
 /** Brand identity from the CMS. The brand's look (tokens, fonts) stays in code. */
 export const brandInfoSchema = z.object({
   name: z.string().min(1).max(LIMITS.brandName),
+  /** Off hides the brand from the site. Missing counts as on. */
+  live: z.boolean().default(true),
 });
 
 export const seoSchema = z.object({

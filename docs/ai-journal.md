@@ -117,6 +117,8 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - `pnpm ship` pushes, opens the PR, enables auto-merge, waits for green and returns to `main`. Running it myself was refused by the permission classifier. That was correct: I wanted to test its "dirty tree" guard, but the script can push. It's now on the deny list along with `gh pr merge`. Syntax-checked only; its first real run is the user's.
 - **First run of the parallel Lighthouse failed** (PR #4): Volt and Fern went over the TBT budget (Fern's median was 208 ms against 150). Each brand now starts on a cold machine, and with 3 runs, two slow cold-start runs decide the median. Fix: 5 runs per brand. The budget is unchanged. The ship guard did its job: nothing merged.
 - **Older bug found while investigating:** Lighthouse reports were never uploaded. `upload-artifact` skips hidden paths and `.lighthouseci/` starts with a dot. That was the "No files were found" warning on the very first CI run. Fixed with `include-hidden-files: true`.
+- **Second run green** (PR #4 merged by itself): Lighthouse took about 1.5 min with three machines in parallel, down from about 2.4. The uploaded reports confirm the cold-start theory: on every machine only run 1 is slow (TBT 579 / 415 / 0 ms), and runs 2–5 are 0 ms. **To watch:** Northwind's LCP is about 2.03 s on CI hardware against a 2.5 s budget (Volt 1.6 s, Fern 0.76 s); a good first job for the `perf-audit` skill.
+- **`pnpm ship` race:** it asked for checks right after the push, before GitHub had registered them, and read "no checks reported" as a failure. Auto-merge stayed on, so nothing was lost. Fixed: it now waits until checks exist for the pushed commit. The deny rule even blocks `bash -n` on the script; kept as is.
 
 ### Follow-up: a fourth brand, the first dark one
 
@@ -128,3 +130,11 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - e2e: the first run had 4 failures that were Playwright trace-file I/O errors (ENOENT on trace zips), not assertions. Two reruns: 60 passed, 2 skipped. Lighthouse not run locally; CI runs it per brand.
 - **Not done:** Sanity content for `nightjar`. The production build fails without it, so `seed:import --brand nightjar` must run before merging (writes to the dataset, needs the user's OK).
 - **First ship failed Lighthouse** (PR #5): Nightjar's mobile CLS was 0.104 against a 0.1 budget, in all 5 runs, on Linux CI only (0 on macOS, with or without throttling). The hero image moved after the late, non-preloaded IBM Plex Sans files swapped in. Couldn't reproduce locally, so the body font was switched to Inter (already used by Volt and Northwind, which pass on CI). Heading stays Bricolage Grotesque. Verified by the next CI run, not locally.
+
+### Follow-up: a Live switch per brand
+
+- **Asked:** a way to take a whole brand offline. Unpublishing the brand document failed: its 7 documents still reference it (strong references). Even if it had worked, the build would have failed, because the code still lists the brand and a brand without content fails the build on purpose.
+- **Built:** a **Live** boolean on the brand document (default on). The query projects `coalesce(live, true)`, so existing brand documents count as on and need no migration (nothing becomes invalid). `getLiveBrands()` in `lib/content.ts` is the one list that routes, the landing page, the brand switcher, the re-skin bar and both lab pages use. A brand that's off gets no pages (404). Fonts and the Volt-styled shell pages are unchanged.
+- **Tests:** the real GROQ query runs against the seed with `live` missing, true and false (groq-js); unit tests for `keepLive`; e2e routes skip fixture brands with `"live": false`.
+- **Verified by hand:** with Nightjar's fixture set to off, the build had 10 pages instead of 12, `/nightjar/` returned 404, and the landing page said "3 brands". Neither switcher showed Nightjar. The fixture was reverted. The visual baselines still match.
+- **Not done:** flipping the switch in the real Studio. The field appears in the local Studio (`pnpm dev`) once this is merged, and in a hosted Studio after `sanity deploy`.

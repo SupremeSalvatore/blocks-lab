@@ -5,10 +5,11 @@
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Container } from "@/components/ui/container";
-import { brandList, brands } from "@/lib/brands";
-import { getBrandNames } from "@/lib/content";
+import { brands } from "@/lib/brands";
+import { getBrandNames, getLiveBrands } from "@/lib/content";
 
 const brandNames = await getBrandNames();
+const liveBrands = await getLiveBrands();
 
 const files = import.meta.glob<string>("/src/styles/brands/*.css", {
   query: "?raw",
@@ -17,7 +18,7 @@ const files = import.meta.glob<string>("/src/styles/brands/*.css", {
 });
 
 const tokensByBrand = new Map(
-  brandList.map((brand) => {
+  liveBrands.map((brand) => {
     const css = files[`/src/styles/brands/${brand.slug}.css`] ?? "";
     const tokens = new Map(
       [...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1] ?? "", (m[2] ?? "").trim()]),
@@ -53,7 +54,7 @@ const isColor = (value: string) => value.startsWith("oklch(");
             <th scope="col" class="px-4 py-3 font-medium">
               Token
             </th>
-            {brandList.map((brand) => (
+            {liveBrands.map((brand) => (
               <th scope="col" class="px-4 py-3 font-medium">
                 {brandNames[brand.slug]}
               </th>
@@ -66,7 +67,7 @@ const isColor = (value: string) => value.startsWith("oklch(");
               <th scope="row" class="px-4 py-3 font-mono font-normal whitespace-nowrap">
                 --{name}
               </th>
-              {brandList.map((brand) => {
+              {liveBrands.map((brand) => {
                 const value = tokensByBrand.get(brand.slug)?.get(name);
                 return (
                   <td data-brand={brand.slug} class="bg-background px-4 py-3 text-foreground">

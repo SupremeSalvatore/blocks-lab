@@ -4,10 +4,11 @@
  * Production pages are already rendered per brand server-side; this is only
  * for showing that a brand is nothing but CSS variables. ~300 bytes of JS.
  */
-import { brandList, type BrandSlug } from "@/lib/brands";
-import { getBrandNames } from "@/lib/content";
+import type { BrandSlug } from "@/lib/brands";
+import { getBrandNames, getLiveBrands } from "@/lib/content";
 
 const brandNames = await getBrandNames();
+const liveBrands = await getLiveBrands();
 
 interface Props {
   current: BrandSlug;
@@ -21,7 +22,7 @@ const { current } = Astro.props;
     Re-skin this page:
   </span>
   <div role="group" aria-labelledby="reskin-label" class="flex flex-wrap gap-1">
-    {brandList.map((brand) => (
+    {liveBrands.map((brand) => (
       <button
         type="button"
         data-reskin-brand={brand.slug}

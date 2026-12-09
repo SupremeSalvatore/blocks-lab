@@ -6,7 +6,7 @@
  * Source: fixtures when USE_FIXTURES=true (offline demos, tests), Sanity otherwise.
  */
 import type { z } from "astro/zod";
-import { BRAND_SLUGS, type BrandSlug } from "@/lib/brands";
+import { brandList, keepLive, type Brand, type BrandSlug } from "@/lib/brands";
 import { loadRawBrandContent, resolveReferences } from "@/lib/content/fixtures";
 import { fetchBrandContent } from "@/lib/content/sanity";
 import {
@@ -80,9 +80,21 @@ export async function getBrandName(brand: BrandSlug): Promise<string> {
 /** Display names of every brand, for switchers and overviews. */
 export async function getBrandNames(): Promise<Record<BrandSlug, string>> {
   const names = await Promise.all(
-    BRAND_SLUGS.map(async (slug) => [slug, await getBrandName(slug)]),
+    brandList.map(async ({ slug }) => [slug, await getBrandName(slug)]),
   );
   return Object.fromEntries(names) as Record<BrandSlug, string>;
+}
+
+/**
+ * Brands switched on in the CMS (the brand document's Live field). The only list
+ * pages, switchers and routes should use: a brand that is off gets no pages and
+ * is not shown anywhere. Its content stays in the CMS.
+ */
+export async function getLiveBrands(): Promise<Brand[]> {
+  const live = await Promise.all(
+    brandList.map(async ({ slug }) => [slug, (await loadBrand(slug)).brand.live] as const),
+  );
+  return keepLive(brandList, Object.fromEntries(live));
 }
 
 export async function getPages(brand: BrandSlug): Promise<Page[]> {
@@ -103,18 +115,20 @@ export async function getSiteSettings(brand: BrandSlug): Promise<SiteSettings> {
   return (await loadBrand(brand)).siteSettings;
 }
 
-/** Every static route: one per page per brand. */
+/** Every static route: one per page per live brand. */
 export async function getAllPageRoutes(): Promise<{ brand: BrandSlug; page: Page }[]> {
   const perBrand = await Promise.all(
-    BRAND_SLUGS.map(async (brand) => (await getPages(brand)).map((page) => ({ brand, page }))),
+    (await getLiveBrands()).map(async ({ slug: brand }) =>
+      (await getPages(brand)).map((page) => ({ brand, page })),
+    ),
   );
   return perBrand.flat();
 }
 
-/** First example of every block type for every brand, for /lab/blocks. */
+/** First example of every block type for every live brand, for /lab/blocks. */
 export async function getBlockExamples(): Promise<Map<BlockType, Map<BrandSlug, PageBlock>>> {
   const examples = new Map<BlockType, Map<BrandSlug, PageBlock>>();
-  for (const brand of BRAND_SLUGS) {
+  for (const { slug: brand } of await getLiveBrands()) {
     for (const page of await getPages(brand)) {
       for (const block of page.blocks) {
         const perBrand = examples.get(block._type) ?? new Map<BrandSlug, PageBlock>();
