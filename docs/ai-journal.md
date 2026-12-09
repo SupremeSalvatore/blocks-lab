@@ -45,7 +45,7 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - **Caught by a real build:** the first build against the seeded dataset still saw no content for one brand. The client used the API CDN (`useCdn: true`), which kept serving the empty answer cached from a build before the import. In production this means a webhook-triggered rebuild right after a publish could ship stale content. Builds now read from the live API (`useCdn: false`). The model's first choice ("static build, so the CDN is fine") sounded right and was wrong. The real build proved it.
 - `USE_FIXTURES=false pnpm test:e2e` now runs the whole e2e + axe suite against live Sanity content: 48 passed.
 
-## Phase 3: Claude setup, CI, Cloudflare (2026-12-09)
+## 2026-12-09: Phase 3, Claude setup, CI, Cloudflare
 
 **Goal:** guardrails that don't depend on the AI remembering rules, CI with real budgets, and a deploy path to Cloudflare.
 
@@ -92,3 +92,11 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - **Risk found while explaining the workflow, not by a test:** `seed:import` re-imported every brand with `--replace`. Adding a fourth brand the documented way would have silently reverted every Studio edit on the other three. It now requires `--brand <slug>` (or `--all`) and defaults to `--missing`; `--replace` must be asked for.
 - `main` is protected: PR required, CI + Lighthouse must be green, admins included. Cloudflare deploys `main`, so only green code ships. Content publishes stay outside git.
 - The user asked whether the live site's URL needs a Sanity CORS entry. It doesn't: only the browser-side Studio calls the API. Documented in `docs/deployment.md`.
+
+### Follow-up: cleanup before showing the repo
+
+- An independent audit compared every README claim with the code and found about 40 mismatches. The README had been written as a spec before the code: AVIF/WebP images (they're SVG), a Presentation tool (not installed), a header switcher that re-skins live (it's links; the footer bar re-skins), Tailwind v3 syntax, a Storybook "story" step, template placeholders, 5 of 7 ADRs. All corrected against the code, with real excerpts.
+- **Real bug:** `USE_FIXTURES=true pnpm dev` ignored the flag, because Turborepo's strict env mode only passed it to `build`. Proven with a dev server pointed at a non-existent Sanity project: 500 before the fix, 200 after. The first measurement was wrong too: a server from the first run was still alive and answered both tests. Checking which process actually held the port caught it.
+- Removed unused bejamas/ui parts (Badge, 4 Avatar and 3 Card sub-parts) and the unused `@sanity/image-url`. `pagePath` moved from the fixtures module to `lib/routes.ts`. Fixed the bejamas `components.json` CSS path.
+- The visual baselines still match, so the cleanup changed nothing visible.
+- Repo: auto-merge on, merged branches deleted automatically.

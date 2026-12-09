@@ -15,7 +15,15 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "env": [
+        "USE_FIXTURES",
+        "PUBLIC_SANITY_PROJECT_ID",
+        "PUBLIC_SANITY_DATASET",
+        "SANITY_API_READ_TOKEN",
+        "SANITY_STUDIO_PROJECT_ID",
+        "SANITY_STUDIO_DATASET"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]
