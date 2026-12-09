@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/container";
+import { Button } from "@/components/ui/button";
+import { brands } from "@/lib/brands";
+---
+
+<BaseLayout
+  title="Page not found | Block Lab"
+  description="This page does not exist."
+  brand={brands.volt}
+>
+  <Container class="flex flex-col items-start gap-6 py-section">
+    <p class="text-sm font-semibold tracking-wide text-primary uppercase">404</p>
+    <h1 class="text-display font-bold">Page not found</h1>
+    <p class="max-w-prose text-lead text-muted-foreground">
+      This page doesn't exist, or it was unpublished in the CMS.
+    </p>
+    <Button href="/">Back to all brands</Button>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,46 @@
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Performance budget (mobile, every brand)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      USE_FIXTURES: "true"
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm version comes from package.json "packageManager"
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm --filter @block-lab/web build
+
+      # Assertions live in lighthouserc.json: performance ≥ 0.95, accessibility = 1,
+      # LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms (median of 3 runs per URL).
+      - name: Lighthouse CI
+        run: pnpm lhci
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14

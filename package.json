@@ -16,11 +16,17 @@
     "check:contrast": "node apps/web/scripts/check-contrast.mjs",
     "test": "turbo run test",
     "typegen": "pnpm --filter @block-lab/studio typegen",
-    "seed:build": "pnpm --filter @block-lab/studio seed:build"
+    "seed:build": "pnpm --filter @block-lab/studio seed:build",
+    "check:js": "node scripts/check-js-budget.mjs apps/web/dist 15",
+    "lhci": "lhci autorun",
+    "migrate": "pnpm --filter @block-lab/studio exec sanity migrations run",
+    "test:visual": "playwright test --config playwright.visual.config.ts",
+    "cf:preview": "pnpm --filter @block-lab/web build && wrangler dev"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "0.16.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
@@ -31,6 +37,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.11.14",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "wrangler": "4.172.1"
   }
 }

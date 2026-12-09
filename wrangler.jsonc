@@ -1,0 +1,14 @@
+// Cloudflare Worker that serves the static Astro build (no Worker code, assets only).
+// Deployed by Workers Builds from GitHub; see docs/deployment.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "block-lab",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./apps/web/dist",
+    // Unknown URLs get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // /volt/about and /volt/about/ both work; Astro emits directory-style pages.
+    "html_handling": "auto-trailing-slash",
+  },
+}

@@ -52,16 +52,16 @@ The brand switcher in the header flips between them live. Same HTML, same compon
 
 ## Tech stack
 
-| Layer     | Choice                                          | Why                                                                                                 |
-| --------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Framework | **Astro**                                       | Content-heavy marketing site. Zero JS by default, islands only where interaction is real.           |
-| UI        | **bejamas/ui**                                  | shadcn/ui's copy-and-own model, Astro-native, token-based, accessible, no client framework runtime. |
-| Styling   | **Tailwind CSS v4**                             | `@theme` + CSS variables make tokens first-class.                                                   |
-| CMS       | **Sanity**                                      | Structured content, GROQ, TypeGen, Presentation tool for visual editing.                            |
-| Types     | **TypeScript (strict)** + **Sanity TypeGen**    | A schema change breaks the build, not production.                                                   |
-| Monorepo  | **pnpm workspaces** + **Turborepo**             | Web app and Studio share types and run in one pipeline.                                             |
-| Quality   | **ESLint, Prettier, Playwright, Lighthouse CI** | Automated guardrails for humans and AI alike.                                                       |
-| Hosting   | **Netlify or Vercel**                           | CDN-served static pages, on-demand rebuild via Sanity webhook.                                      |
+| Layer     | Choice                                          | Why                                                                                                                                                          |
+| --------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Framework | **Astro**                                       | Content-heavy marketing site. Zero JS by default, islands only where interaction is real.                                                                    |
+| UI        | **bejamas/ui**                                  | shadcn/ui's copy-and-own model, Astro-native, token-based, accessible, no client framework runtime.                                                          |
+| Styling   | **Tailwind CSS v4**                             | `@theme` + CSS variables make tokens first-class.                                                                                                            |
+| CMS       | **Sanity**                                      | Structured content, GROQ, TypeGen, Presentation tool for visual editing.                                                                                     |
+| Types     | **TypeScript (strict)** + **Sanity TypeGen**    | A schema change breaks the build, not production.                                                                                                            |
+| Monorepo  | **pnpm workspaces** + **Turborepo**             | Web app and Studio share types and run in one pipeline.                                                                                                      |
+| Quality   | **ESLint, Prettier, Playwright, Lighthouse CI** | Automated guardrails for humans and AI alike.                                                                                                                |
+| Hosting   | **Cloudflare Workers (static assets)**          | Edge-served static pages, built from GitHub, rebuilt via Sanity webhook → deploy hook ([ADR 0006](docs/decisions/0006-cloudflare-workers-static-assets.md)). |
 
 **Offline mode:** the web app can run from local JSON fixtures (`USE_FIXTURES=true`), so the demo works without Sanity credentials or a network connection. Useful for interviews with flaky Wi-Fi.
 
@@ -103,6 +103,8 @@ block-lab/
 ├── README.md                      # You are here
 ├── turbo.json
 ├── pnpm-workspace.yaml
+├── wrangler.jsonc                 # Cloudflare: assets-only Worker serving apps/web/dist
+├── lighthouserc.json              # Lighthouse CI budgets
 │
 ├── .claude/
 │   ├── settings.json              # Hooks + permissions (see "Guardrails")
@@ -188,7 +190,8 @@ block-lab/
 ├── docs/
 │   ├── ai-journal.md              # The honest log of working with AI (see below)
 │   ├── decisions/                 # ADRs: why Astro, why tokens, why references
-│   └── content-model.md           # Diagram + editor guide
+│   ├── content-model.md           # Diagram + editor guide
+│   └── deployment.md              # GitHub → Cloudflare, Sanity rebuild webhook
 │
 └── .github/workflows/
     ├── ci.yml                     # typecheck, lint, test, build
@@ -423,9 +426,10 @@ Inputs: block name (camelCase for schema, kebab-case for folder), fields, intend
 
 _(Fill these with real examples from `docs/ai-journal.md` as you build. Specific stories beat general claims.)_
 
-- Example: it hard-coded a color in a block "just for now"; the reviewer agent caught it, and I added the rule to `CLAUDE.md`.
-- Example: it suggested lazy-loading the hero image, which would have hurt LCP.
-- Example: it used an outdated API from training data; checking the current docs fixed it.
+- **Stale CDN reads.** It configured the build-time Sanity client with `useCdn: true` ("static build, so the CDN is fine"). The first real build after seeding showed one brand as empty: the CDN served a cached pre-import answer. Webhook rebuilds would have shipped stale content after every publish. Fixed with `useCdn: false` ([ADR 0004](docs/decisions/0004-ssg-with-webhook-rebuilds.md)).
+- **Outdated APIs from memory.** Sanity icons moved to per-icon imports, GitHub Actions moved to v7, Lighthouse 13 renamed its LCP audits. Each was caught by checking current docs or release tags, not by the first draft.
+- **Invisible content.** Fixture IDs used dots (`northwind.page.home`); in Sanity a dot makes a document private, so the import would have "worked" and rendered nothing publicly. Caught while writing the seed script.
+- **Hook loop risk.** The typecheck-on-stop hook needed a `stop_hook_active` guard so a failing typecheck can't keep Claude in an endless retry.
 
 ### AI journal template
 
@@ -475,19 +479,22 @@ Then open:
 
 ## Scripts
 
-| Command                         | What it does                                             |
-| ------------------------------- | -------------------------------------------------------- |
-| `pnpm dev`                      | Runs web + studio                                        |
-| `pnpm build`                    | Builds all brands statically                             |
-| `pnpm typegen`                  | Regenerates Sanity types from schema + queries           |
-| `pnpm test`                     | Unit tests: the GROQ query run against the seed data     |
-| `pnpm seed:build`               | Converts fixtures into a Sanity import file (no network) |
-| `pnpm typecheck`                | Strict TypeScript across the monorepo                    |
-| `pnpm lint`                     | ESLint + Prettier check                                  |
-| `pnpm test:e2e`                 | Playwright: every page × every brand, plus axe           |
-| `pnpm test:visual`              | Screenshot diffs per block × brand                       |
-| `pnpm lhci`                     | Lighthouse CI against the performance budget             |
-| `pnpm migrate <name> --dry-run` | Runs a content migration without writing                 |
+| Command               | What it does                                             |
+| --------------------- | -------------------------------------------------------- |
+| `pnpm dev`            | Runs web + studio                                        |
+| `pnpm build`          | Builds all brands statically                             |
+| `pnpm typegen`        | Regenerates Sanity types from schema + queries           |
+| `pnpm test`           | Unit tests: the GROQ query run against the seed data     |
+| `pnpm seed:build`     | Converts fixtures into a Sanity import file (no network) |
+| `pnpm typecheck`      | Strict TypeScript across the monorepo                    |
+| `pnpm lint`           | ESLint + Prettier check                                  |
+| `pnpm test:e2e`       | Playwright: every page × every brand, plus axe           |
+| `pnpm test:visual`    | Screenshot diffs per block × brand                       |
+| `pnpm lhci`           | Lighthouse CI against the performance budget             |
+| `pnpm migrate <name>` | Dry-runs a content migration (`--no-dry-run` writes)     |
+| `pnpm check:js`       | Per-page gzipped JS against the 15 KB budget             |
+| `pnpm check:contrast` | WCAG AA contrast for every brand's semantic color pairs  |
+| `pnpm cf:preview`     | Build + serve locally in the Cloudflare runtime          |
 
 ---
 

@@ -44,3 +44,37 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - The user ran `sanity login` in the terminal. A Studio sign-in in the browser does not log in the CLI. I imported the seed with their go-ahead: 24 documents and 14 images.
 - **Caught by a real build:** the first build against the seeded dataset still saw no content for one brand. The client used the API CDN (`useCdn: true`), which kept serving the empty answer cached from a build before the import. In production this means a webhook-triggered rebuild right after a publish could ship stale content. Builds now read from the live API (`useCdn: false`). The model's first choice ("static build, so the CDN is fine") sounded right and was wrong. The real build proved it.
 - `USE_FIXTURES=false pnpm test:e2e` now runs the whole e2e + axe suite against live Sanity content: 48 passed.
+
+## Phase 3: Claude setup, CI, Cloudflare (2026-12-09)
+
+**Goal:** guardrails that don't depend on the AI remembering rules, CI with real budgets, and a deploy path to Cloudflare.
+
+**Done**
+
+- `.claude/`:
+  - `settings.json` with deny rules (`.env*`, `git push`, deploys) and ask rules (dataset writes, applying migrations).
+  - Three hooks: block edits to `.env*`/`sanity.types.ts`, format after edits, typecheck before Claude stops.
+  - Four skills (`new-block`, `new-brand`, `perf-audit`, `schema-migration`), two agents (`reviewer`, `a11y-auditor`), and `/ship-check`.
+- Budgets: `pnpm check:js` (15 KB gzipped per page, flags third-party scripts) and Lighthouse CI (`lighthouserc.json`: perf ≥ 0.95, a11y = 1, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms, median of 3 mobile runs per brand).
+- `pnpm test:visual`: 21 screenshot baselines (7 blocks × 3 brands) from `/lab/blocks`. Baselines are per-OS, so this stays local, not in CI.
+- GitHub Actions: `ci.yml` (typecheck, lint, unit, contrast, build, JS budget, e2e + axe) and `lighthouse.yml`.
+- Cloudflare: assets-only Worker (`wrangler.jsonc`), `_headers` with immutable `/_astro/*`, a real `404.astro`, and `docs/deployment.md` for the dashboard steps + Sanity webhook. Seven ADRs and `docs/content-model.md`.
+
+**Verified, not assumed**
+
+- Hooks tested with sample inputs (blocked/allowed exit codes).
+- Lighthouse run locally: median perf 1.0, a11y 1.0, LCP 0.75–1.65 s, CLS 0, TBT 0 on all brands. A deliberately impossible LCP budget exits 1, so the gate really fails.
+- `wrangler dev` (local workerd): routes 200, `/volt/about` → 307 to `/volt/about/`, unknown path → 404 page with status 404, `immutable` on `/_astro/*`.
+
+**Where the first draft was wrong**
+
+- **Action versions:** the docs examples said `actions/checkout@v6`; the release tags say v7 (checkout, setup-node, upload-artifact). I checked tags instead of trusting examples.
+- **Lighthouse 13 audit IDs:** the perf-audit skill named `largest-contentful-paint-element` and `render-blocking-resources`. Lighthouse 13 replaced them with `lcp-breakdown-insight` / `render-blocking-insight`. Fixed by listing the audit IDs from a real report.
+- **Lighthouse script budget:** `resource-summary:script:size` was dropped in favor of `pnpm check:js`. It measures exactly the README's budget (gzipped, per page, inline + external), which Lighthouse's transfer size doesn't.
+- **Cold-run noise:** one of nine runs showed TBT 724 ms (perf 0.82). `median-run` aggregation is why that doesn't flake CI; the default `optimistic` would hide real regressions instead.
+- **pnpm 12** refused wrangler's install scripts until `esbuild` and `workerd` were approved (`allowBuilds`).
+
+**Not verified (needs the human)**
+
+- The first Workers Build (pnpm version in Cloudflare's build image), the deploy hook, and the Sanity webhook: dashboard steps in `docs/deployment.md`.
+- The GitHub workflows have only run locally step by step, not on GitHub.
