@@ -373,7 +373,7 @@ Result: on a wide screen Volt renders a dense 4-column grid, Northwind an airy 3
 
 ## Performance budget
 
-Enforced by Lighthouse CI (`.github/workflows/lighthouse.yml`) on every pull request: mobile emulation, home page of every brand, median of 3 runs. `main` only accepts green pull requests, and Cloudflare deploys `main`, so a regression can't ship.
+Enforced by Lighthouse CI (`.github/workflows/lighthouse.yml`) on every pull request: mobile emulation, home page of every brand, one machine per brand, median of 5 runs. `main` only accepts green pull requests, and Cloudflare deploys `main`, so a regression can't ship.
 
 | Metric                 | Budget                                      | How it's protected                                                                                                                                 |
 | ---------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -12,8 +12,9 @@ concurrency:
 
 jobs:
   lighthouse:
-    # One machine per brand, in parallel. Each still gets 3 runs and the median,
-    # because a single cold run can show a TBT spike.
+    # One machine per brand, in parallel. Every machine starts cold, so each brand
+    # gets 5 runs and the median: two slow cold-start runs can't fail the budget,
+    # a real regression (slow in most runs) still does.
     name: Lighthouse (${{ matrix.brand }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -40,7 +41,7 @@ jobs:
         run: pnpm --filter @block-lab/web build
 
       # Assertions live in lighthouserc.json: performance ≥ 0.95, accessibility = 1,
-      # LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms (median of 3 runs).
+      # LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms (median of 5 runs).
       - name: Lighthouse CI
         run: pnpm lhci --collect.url=http://localhost/${{ matrix.brand }}/
 
@@ -50,6 +51,8 @@ jobs:
         with:
           name: lighthouse-${{ matrix.brand }}
           path: .lighthouseci/
+          # The folder name starts with a dot; upload-artifact skips hidden paths by default.
+          include-hidden-files: true
           retention-days: 14
 
   # The one check branch protection requires. Its name stays stable no matter

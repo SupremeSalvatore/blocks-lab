@@ -9,7 +9,7 @@ Measure; never guess. Performance claims need a Lighthouse run or a trace, not i
 
 1. **Build from fixtures** (deterministic, no network): `USE_FIXTURES=true pnpm --filter @block-lab/web build`.
 2. **JS budget** `pnpm check:js`: per-page gzipped JS vs the 15 KB budget.
-3. **Lighthouse** `pnpm lhci`: mobile, 3 runs per brand home page, median, assertions from `lighthouserc.json`. Reports land in `.lighthouseci/`.
+3. **Lighthouse** `pnpm lhci`: mobile, 5 runs per brand home page, median, assertions from `lighthouserc.json`. Reports land in `.lighthouseci/`.
 4. **Read the results**: open the JSON reports in `.lighthouseci/` (`lhr-*.json`, Lighthouse 13). For each URL, use the **median** run and extract:
    - `categories.performance.score`, `categories.accessibility.score`
    - `audits["largest-contentful-paint"]`, plus `lcp-breakdown-insight` (which element; TTFB / load delay / load time / render delay) and `lcp-discovery-insight` (is the LCP image discoverable and prioritized)
