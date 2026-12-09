@@ -21,7 +21,8 @@
     "lhci": "lhci autorun",
     "migrate": "pnpm --filter @block-lab/studio exec sanity migrations run",
     "test:visual": "playwright test --config playwright.visual.config.ts",
-    "cf:preview": "pnpm --filter @block-lab/web build && wrangler dev"
+    "cf:preview": "pnpm --filter @block-lab/web build && wrangler dev",
+    "ship": "bash scripts/ship.sh"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

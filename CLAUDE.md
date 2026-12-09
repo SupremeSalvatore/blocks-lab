@@ -13,6 +13,7 @@ Before using an API you are unsure about (Astro, Sanity, Tailwind v4, bejamas/ui
 - Use the skills in `.claude/skills/` when a task matches one (new block, new brand, perf audit, migration).
 - After finishing a change, run `pnpm typecheck && pnpm lint && pnpm test:e2e` and report results honestly, including failures.
 - Append a short entry to `docs/ai-journal.md` at the end of each session.
+- Work on a branch and commit there. The human ships with `pnpm ship` (push → PR → auto-merge when green); `main` only accepts green PRs.
 
 ## Hard rules
 

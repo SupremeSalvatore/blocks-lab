@@ -1,9 +1,10 @@
 name: CI
 
+# Runs on pull requests only: `main` accepts nothing but green, up-to-date PRs,
+# so re-running after the merge would test the same code twice.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -50,8 +51,26 @@ jobs:
       - name: JS budget (15 KB gzipped per page)
         run: pnpm check:js
 
+      # The browser download is cached per Playwright version; system libraries
+      # still come from apt (fast, and not cacheable across runner images).
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browser
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
       - name: Install Playwright browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
 
       - name: E2E + axe (every page × brand, desktop + mobile)
         run: pnpm test:e2e
