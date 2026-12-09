@@ -35,7 +35,7 @@ Cloudflare dashboard → **Workers & Pages** → **Create application** → **Im
 
 Build variables: none are required. The Sanity project ID and dataset are public and default to `f24dw9q3` / `production` in `apps/web/src/lib/sanity/config.ts`. Add `PUBLIC_SANITY_PROJECT_ID` / `PUBLIC_SANITY_DATASET` only to point at another project.
 
-Node comes from `.nvmrc` (22.21.0) and pnpm from `packageManager` in `package.json`.
+Node comes from `.nvmrc` (24, the current LTS; Astro needs ≥ 22.23.4) and pnpm from `packageManager` in `package.json`.
 
 > **Check on the first build:** the build image's default pnpm is older than this repo's. Corepack should pick up the `packageManager` version; if the log shows an old pnpm or a lockfile error, add a build variable `PNPM_VERSION` with the version from `package.json`.
 

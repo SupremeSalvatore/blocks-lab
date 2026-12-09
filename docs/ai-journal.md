@@ -78,3 +78,9 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 
 - The first Workers Build (pnpm version in Cloudflare's build image), the deploy hook, and the Sanity webhook: dashboard steps in `docs/deployment.md`.
 - The GitHub workflows have only run locally step by step, not on GitHub.
+
+### Follow-up: first CI run on GitHub
+
+- Both workflows failed in under a second: `Node.js v22.21.0 is not supported by Astro! ... ">=22.23.4"`. `.nvmrc` pinned 22.21.0 (Sanity's minimum), but Astro 7.4.14 raised its own floor. Locally everything had run on Node 26, so the pin was never exercised. "All checks pass locally" was true, and it still wasn't evidence for CI.
+- Fix: `.nvmrc` → `24` (current LTS, also Cloudflare Workers Builds' default), `engines.node` → `>=22.23.4`.
+- Lesson: when a pin exists, test with the pinned version, or let CI be the first real run and say so.

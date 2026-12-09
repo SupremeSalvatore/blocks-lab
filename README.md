@@ -450,7 +450,7 @@ _(Fill these with real examples from `docs/ai-journal.md` as you build. Specific
 
 ## Getting started
 
-Requirements: Node 22.12+ and pnpm.
+Requirements: Node 24 LTS (Astro needs ≥ 22.23.4; see `.nvmrc`) and pnpm.
 
 ```bash
 pnpm install
