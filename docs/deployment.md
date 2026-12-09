@@ -15,7 +15,7 @@ These steps are done by a person in the Cloudflare and Sanity dashboards. Claude
 Create an empty repository, then from the repo root:
 
 ```bash
-git remote add origin git@github.com:<you>/block-lab.git
+git remote add origin https://github.com/<you>/blocks-lab.git
 git push -u origin main
 ```
 
