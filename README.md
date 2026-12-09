@@ -506,22 +506,23 @@ Then open:
 
 ## Scripts
 
-| Command               | What it does                                             |
-| --------------------- | -------------------------------------------------------- |
-| `pnpm dev`            | Runs web + studio                                        |
-| `pnpm build`          | Builds all brands statically                             |
-| `pnpm typegen`        | Regenerates Sanity types from schema + queries           |
-| `pnpm test`           | Unit tests: the GROQ query run against the seed data     |
-| `pnpm seed:build`     | Converts fixtures into a Sanity import file (no network) |
-| `pnpm typecheck`      | Strict TypeScript across the monorepo                    |
-| `pnpm lint`           | ESLint + Prettier check                                  |
-| `pnpm test:e2e`       | Playwright: every page × every brand, plus axe           |
-| `pnpm test:visual`    | Screenshot diffs per block × brand                       |
-| `pnpm lhci`           | Lighthouse CI against the performance budget             |
-| `pnpm migrate <name>` | Dry-runs a content migration (`--no-dry-run` writes)     |
-| `pnpm check:js`       | Per-page gzipped JS against the 15 KB budget             |
-| `pnpm check:contrast` | WCAG AA contrast for every brand's semantic color pairs  |
-| `pnpm cf:preview`     | Build + serve locally in the Cloudflare runtime          |
+| Command               | What it does                                                        |
+| --------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`            | Runs web + studio                                                   |
+| `pnpm build`          | Builds all brands statically                                        |
+| `pnpm typegen`        | Regenerates Sanity types from schema + queries                      |
+| `pnpm test`           | Unit tests: the GROQ query run against the seed data                |
+| `pnpm seed:build`     | Converts fixtures into a Sanity import file (no network)            |
+| `pnpm typecheck`      | Strict TypeScript across the monorepo                               |
+| `pnpm lint`           | ESLint + Prettier check                                             |
+| `pnpm test:e2e`       | Playwright: every page × every brand, plus axe                      |
+| `pnpm test:visual`    | Screenshot diffs per block × brand                                  |
+| `pnpm lhci`           | Lighthouse CI against the performance budget                        |
+| `pnpm migrate <name>` | Dry-runs a content migration (`--no-dry-run` writes)                |
+| `pnpm check:js`       | Per-page gzipped JS against the 15 KB budget                        |
+| `pnpm check:contrast` | WCAG AA contrast for every brand's semantic color pairs             |
+| `pnpm cf:preview`     | Build + serve locally in the Cloudflare runtime                     |
+| `pnpm ship`           | Push the branch, open a PR, auto-merge when green, return to `main` |
 
 ---
 

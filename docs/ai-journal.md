@@ -108,3 +108,10 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - Fix: the query fetches the brand document, and the name is validated (zod), contract-checked against GROQ, covered by the offline query test, and read via `getBrandName(s)` everywhere it's shown. `name` was removed from the code registry, so the compiler found every place that used it. The unused logo and default SEO fields were removed from the schema (no brand had values, so no migration).
 - Found on the way: `pnpm typegen` failed on its second run because the Sanity CLI no longer overwrites `schema.json`. CI never saw it, because it always starts clean. Added `--force`.
 - The user also tried to unpublish the brand. Sanity warns about the 7 referencing documents but allows it ("Unpublish anyway"), which corrected my claim that it would be blocked. Deferred: the user wants to test it on a new brand.
+
+### Follow-up: faster checks, one-command shipping
+
+- Measured before changing anything (PR #3): Lighthouse took about 2.4 min, 113 s of it running 3 brands × 3 runs in sequence; CI took about 1.6 min, 27 s of it downloading the Playwright browser. Both workflows then ran **again** on `main` after the merge, which was redundant: branch protection only merges green PRs that are up to date with `main`.
+- Changes: checks run on PRs only (plus a manual button). Lighthouse runs one machine per brand in parallel, with a summary job that keeps the required check name. The Playwright browser is cached.
+- Kept 3 runs per brand on purpose. A single local run of `/volt/` failed the budget on a cold-start TBT spike, which is the outlier the median exists for.
+- `pnpm ship` pushes, opens the PR, enables auto-merge, waits for green and returns to `main`. Running it myself was refused by the permission classifier. That was correct: I wanted to test its "dirty tree" guard, but the script can push. It's now on the deny list along with `gh pr merge`. Syntax-checked only; its first real run is the user's.

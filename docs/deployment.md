@@ -80,12 +80,13 @@ Cloudflare deploys whatever lands on `main`, so `main` is protected on GitHub:
 Day to day:
 
 ```bash
-git switch -c my-change          # work on a branch
-git push -u origin my-change
-gh pr create --fill              # CI + Lighthouse run on the PR
-gh pr merge --squash --delete-branch   # after the checks are green → Cloudflare deploys main
-git switch main && git pull
+git switch -c my-change   # work on a branch, commit as usual
+pnpm ship                 # push → PR → auto-merge when green → back on an updated main
 ```
+
+`pnpm ship` (`scripts/ship.sh`) refuses to run on `main` or with uncommitted changes. It waits for the required checks and prints the failing one if anything goes red; nothing merges then. `pnpm ship --no-wait` returns right after enabling auto-merge. Claude is not allowed to run it (it pushes).
+
+Checks run on pull requests only (plus a manual "Run workflow" button). Re-running them after the merge would test the same code again: `main` only accepts green PRs that are up to date with it. Lighthouse runs on one machine per brand in parallel; the summary job **Performance budget (mobile, every brand)** is the one branch protection requires.
 
 Content is separate: Studio → Publish → webhook → rebuild of `main`. It never goes through git.
 

@@ -1,9 +1,10 @@
 name: Lighthouse
 
+# Runs on pull requests only: `main` accepts nothing but green, up-to-date PRs,
+# so re-running after the merge would test the same code twice.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: lighthouse-${{ github.ref }}
@@ -11,9 +12,15 @@ concurrency:
 
 jobs:
   lighthouse:
-    name: Performance budget (mobile, every brand)
+    # One machine per brand, in parallel. Each still gets 3 runs and the median,
+    # because a single cold run can show a TBT spike.
+    name: Lighthouse (${{ matrix.brand }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [northwind, volt, fern]
     env:
       USE_FIXTURES: "true"
     steps:
@@ -33,14 +40,27 @@ jobs:
         run: pnpm --filter @block-lab/web build
 
       # Assertions live in lighthouserc.json: performance ≥ 0.95, accessibility = 1,
-      # LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms (median of 3 runs per URL).
+      # LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 150 ms (median of 3 runs).
       - name: Lighthouse CI
-        run: pnpm lhci
+        run: pnpm lhci --collect.url=http://localhost/${{ matrix.brand }}/
 
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-reports
+          name: lighthouse-${{ matrix.brand }}
           path: .lighthouseci/
           retention-days: 14
+
+  # The one check branch protection requires. Its name stays stable no matter
+  # how many brands the matrix covers.
+  budget:
+    name: Performance budget (mobile, every brand)
+    needs: lighthouse
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every brand within budget
+        run: |
+          echo "Lighthouse per brand: ${{ needs.lighthouse.result }}"
+          test "${{ needs.lighthouse.result }}" = "success"

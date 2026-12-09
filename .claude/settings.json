@@ -8,7 +8,10 @@
       "Bash(git push:*)",
       "Bash(*wrangler deploy*)",
       "Bash(*wrangler versions deploy*)",
-      "Bash(*sanity deploy*)"
+      "Bash(*sanity deploy*)",
+      "Bash(*pnpm ship*)",
+      "Bash(*scripts/ship.sh*)",
+      "Bash(*gh pr merge*)"
     ],
     "ask": [
       "Bash(*sanity dataset import*)",
@@ -35,7 +38,10 @@
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.mjs\"" }
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.mjs\""
+          }
         ]
       }
     ],
