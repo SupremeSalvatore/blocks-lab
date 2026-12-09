@@ -7,6 +7,7 @@
  * way the GROQ query will (`->`), so both sources return the same shape.
  */
 import type { BrandSlug } from "@/lib/brands";
+import { pagePath } from "@/lib/routes";
 
 type Ref = { _ref: string };
 type RawLink = { label: string; internal?: Ref; external?: string };
@@ -47,10 +48,6 @@ export function loadRawBrandContent(brand: BrandSlug): RawBrandContent {
     navigation: navigation as RawBrandContent["navigation"],
     siteSettings: siteSettings as Record<string, unknown>,
   };
-}
-
-export function pagePath(brand: BrandSlug, slug: string): string {
-  return slug === "home" ? `/${brand}/` : `/${brand}/${slug}/`;
 }
 
 /** Recursively replaces references with what GROQ would project. */

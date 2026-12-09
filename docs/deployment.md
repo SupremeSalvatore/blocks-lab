@@ -15,11 +15,11 @@ These steps are done by a person in the Cloudflare and Sanity dashboards. Claude
 Create an empty repository, then from the repo root:
 
 ```bash
-git remote add origin https://github.com/<you>/blocks-lab.git
+git remote add origin https://github.com/SupremeSalvatore/blocks-lab.git
 git push -u origin main
 ```
 
-CI (`ci.yml`) and Lighthouse (`lighthouse.yml`) run on every push and pull request. Neither needs secrets.
+CI (`ci.yml`) and Lighthouse (`lighthouse.yml`) run on every pull request and on `main`. Neither needs secrets.
 
 ## 2. Create the Worker from the repo
 
@@ -37,7 +37,7 @@ Build variables: none are required. The Sanity project ID and dataset are public
 
 Node comes from `.nvmrc` (24, the current LTS; Astro needs ≥ 22.23.4) and pnpm from `packageManager` in `package.json`.
 
-> **Check on the first build:** the build image's default pnpm is older than this repo's. Corepack should pick up the `packageManager` version; if the log shows an old pnpm or a lockfile error, add a build variable `PNPM_VERSION` with the version from `package.json`.
+> **Troubleshooting:** Cloudflare's build image ships an older default pnpm; Corepack switches to the `packageManager` version. If a build log ever shows an old pnpm or a lockfile error, add a build variable `PNPM_VERSION` with the version from `package.json`.
 
 ## 3. Rebuild on publish (Sanity webhook)
 
