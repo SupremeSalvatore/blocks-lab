@@ -6,6 +6,9 @@ import Menu from "@lucide/astro/icons/menu";
 import type { Brand } from "@/lib/brands";
 import type { Navigation, SiteSettings } from "@/lib/content/schema";
 import { pagePath } from "@/lib/routes";
+import { getBrandNames } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 
 interface Props {
   brand: Brand;
@@ -36,7 +39,7 @@ const currentPath = Astro.url.pathname;
 <header class="border-b bg-background">
   <Container class="flex h-16 items-center justify-between gap-4">
     <a href={pagePath(brand.slug, "home")} class="font-heading text-lg font-bold text-foreground">
-      {brand.name}
+      {brandNames[brand.slug]}
     </a>
 
     <nav aria-label="Main" class="hidden md:block">

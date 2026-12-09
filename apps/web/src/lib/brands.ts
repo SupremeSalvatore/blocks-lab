@@ -1,6 +1,8 @@
 /**
  * Brand registry. The only place that lists brands in code.
- * Visual differences live in styles/brands/*.css; this file holds identity and font wiring.
+ * Visual differences live in styles/brands/*.css; this file holds the slug and font wiring.
+ * The display name is content: editors change it on the brand document in Sanity
+ * (read it with getBrandName / getBrandNames from lib/content).
  */
 import type { Font } from "astro:assets";
 import type { ComponentProps } from "astro/types";
@@ -13,7 +15,7 @@ export type BrandSlug = (typeof BRAND_SLUGS)[number];
 
 export interface Brand {
   slug: BrandSlug;
-  name: string;
+  /** Short design descriptor for the landing page. */
   personality: string;
   /** CSS variables created by the Astro Fonts API (see astro.config.mjs). */
   fonts: { heading: FontVariable; body: FontVariable };
@@ -22,19 +24,16 @@ export interface Brand {
 export const brands: Record<BrandSlug, Brand> = {
   northwind: {
     slug: "northwind",
-    name: "Northwind Coffee",
     personality: "Warm, editorial, airy",
     fonts: { heading: "--font-merriweather", body: "--font-inter" },
   },
   volt: {
     slug: "volt",
-    name: "Volt Fintech",
     personality: "Sharp, technical, dense",
     fonts: { heading: "--font-space-grotesk", body: "--font-inter" },
   },
   fern: {
     slug: "fern",
-    name: "Fern Health",
     personality: "Calm, friendly, balanced",
     fonts: { heading: "--font-montserrat", body: "--font-montserrat" },
   },

@@ -36,6 +36,7 @@ export const LINK_TYPES = ["internal", "external"] as const;
 
 /** Max lengths: validation is documentation (README, modeling principle 5). */
 export const LIMITS = {
+  brandName: 60,
   heading: 80,
   subheading: 220,
   intro: 240,

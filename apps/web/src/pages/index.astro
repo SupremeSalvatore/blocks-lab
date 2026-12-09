@@ -12,6 +12,9 @@ import {
 } from "@/components/ui/card";
 import { brandList, brands } from "@/lib/brands";
 import { pagePath } from "@/lib/routes";
+import { getBrandNames } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 ---
 
 <BaseLayout
@@ -37,7 +40,7 @@ import { pagePath } from "@/lib/routes";
           <Card class="w-full bg-background text-foreground">
             <CardHeader>
               <CardTitle>
-                <h2 class="text-h3 font-bold">{brand.name}</h2>
+                <h2 class="text-h3 font-bold">{brandNames[brand.slug]}</h2>
               </CardTitle>
               <CardDescription>{brand.personality}</CardDescription>
             </CardHeader>
@@ -49,7 +52,7 @@ import { pagePath } from "@/lib/routes";
             </CardContent>
             <CardFooter>
               <Button as="a" href={pagePath(brand.slug, "home")}>
-                Visit {brand.name}
+                Visit {brandNames[brand.slug]}
               </Button>
             </CardFooter>
           </Card>

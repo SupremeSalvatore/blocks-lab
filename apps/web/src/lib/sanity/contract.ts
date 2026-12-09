@@ -7,7 +7,7 @@
  * Values are still validated at runtime by zod; this catches structural drift early.
  */
 import type { BrandContentQueryResult } from "./sanity.types";
-import type { PageBlock } from "../content/schema";
+import type { BrandInfo, PageBlock } from "../content/schema";
 
 type QueryBlock = NonNullable<BrandContentQueryResult["pages"][number]["blocks"]>[number];
 type SameKeys<A, B> = [Exclude<keyof A, keyof B>, Exclude<keyof B, keyof A>] extends [never, never]
@@ -26,6 +26,12 @@ export const blockTypesMatch: [Exclude<QueryBlock["_type"], PageBlock["_type"]>]
     ? true
     : false
   : false = true;
+
+// The brand document projection matches the brand schema.
+export const brandFieldsMatch: SameKeys<
+  NonNullable<BrandContentQueryResult["brand"]>,
+  BrandInfo
+> = true;
 
 export const blockFieldsMatch: BlockContract = {
   hero: true,

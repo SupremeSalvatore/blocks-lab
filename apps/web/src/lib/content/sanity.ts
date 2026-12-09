@@ -22,6 +22,7 @@ export function dropNulls(value: unknown): unknown {
 export async function fetchBrandContent(brand: BrandSlug) {
   const result = await sanityClient.fetch(brandContentQuery, { brand });
   const clean = dropNulls(result) as {
+    brand?: unknown;
     pages?: unknown[];
     navigation?: unknown;
     siteSettings?: unknown;
@@ -35,6 +36,7 @@ export async function fetchBrandContent(brand: BrandSlug) {
     );
   }
   return {
+    brand: clean.brand,
     pages: clean.pages ?? [],
     navigation: clean.navigation ?? { items: [] },
     siteSettings: clean.siteSettings,

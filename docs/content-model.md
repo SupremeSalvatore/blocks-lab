@@ -18,7 +18,7 @@ erDiagram
 
 | Type           | Per brand | Purpose                                                                                                       |
 | -------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
-| `brand`        | 1         | Name, slug (the URL prefix), logo, default SEO                                                                |
+| `brand`        | 1         | Name (shown in header, footer and switcher) and slug (the URL prefix). Its look lives in code as tokens       |
 | `page`         | many      | Title, slug, `blocks[]` page builder, SEO. Slug `home` is `/<brand>/`                                         |
 | `navigation`   | 1         | Header links, one level of children                                                                           |
 | `siteSettings` | 1         | Announcement bar, footer tagline, footer and social links                                                     |
@@ -47,6 +47,7 @@ The option lists and length limits live once in `packages/content-model` and are
 - **Start in your brand.** In the Studio, open **Content by brand** → your brand. New documents created there get the brand filled in, and reference pickers only show that brand's pages and testimonials.
 - **Build a page from blocks.** Use **Add item** in the page builder; each block shows a thumbnail. Reorder by dragging.
 - **There are no color, font or size pickers, on purpose.** The brand's design decides those. If something needs to look different, ask for a block option.
+- **Rename a brand** on its brand document; the header, footer and switcher follow on the next publish. Page SEO titles, testimonials and other copy that mention the name are separate text: update them where they are.
 - **Hide instead of delete** while you experiment: Settings → Hidden. Hidden blocks aren't rendered.
 - **Alt text is required** on every image. Describe what the image shows, or what it does if it's a link.
 - **Links:** choose _Internal_ to link a page of your brand (it updates if the slug changes), _External_ for anything else.

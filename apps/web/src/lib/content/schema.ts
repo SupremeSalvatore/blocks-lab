@@ -146,6 +146,11 @@ export const pageBlockSchema = z.discriminatedUnion("_type", [
   ctaSchema,
 ]);
 
+/** Brand identity from the CMS. The brand's look (tokens, fonts) stays in code. */
+export const brandInfoSchema = z.object({
+  name: z.string().min(1).max(LIMITS.brandName),
+});
+
 export const seoSchema = z.object({
   title: z.string().min(1).max(LIMITS.seoTitle),
   description: z.string().min(1).max(LIMITS.seoDescription),
@@ -191,6 +196,7 @@ export type FaqBlock = z.infer<typeof faqSchema>;
 export type CtaBlock = z.infer<typeof ctaSchema>;
 export type PageBlock = z.infer<typeof pageBlockSchema>;
 export type BlockType = PageBlock["_type"];
+export type BrandInfo = z.infer<typeof brandInfoSchema>;
 export type Page = z.infer<typeof pageSchema>;
 export type Navigation = z.infer<typeof navigationSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;

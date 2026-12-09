@@ -1,8 +1,10 @@
 ---
 import { brandList, type BrandSlug } from "@/lib/brands";
-import { getPage } from "@/lib/content";
+import { getBrandNames, getPage } from "@/lib/content";
 import { pagePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+
+const brandNames = await getBrandNames();
 
 interface Props {
   current: BrandSlug;
@@ -27,7 +29,7 @@ const links = await Promise.all(
       aria-current={brand.slug === current ? "page" : undefined}
       class="rounded-(--button-radius) px-2.5 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground"
     >
-      {brand.name.split(" ")[0]}
+      {brandNames[brand.slug].split(" ")[0]}
     </a>
   ))}
 </nav>

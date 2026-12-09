@@ -100,3 +100,11 @@ One entry per session: what was asked, what changed in the plan, what the AI got
 - Removed unused bejamas/ui parts (Badge, 4 Avatar and 3 Card sub-parts) and the unused `@sanity/image-url`. `pagePath` moved from the fixtures module to `lib/routes.ts`. Fixed the bejamas `components.json` CSS path.
 - The visual baselines still match, so the cleanup changed nothing visible.
 - Repo: auto-merge on, merged branches deleted automatically.
+
+### Follow-up: the first real publish test
+
+- The user renamed "Fern Health" to "Ferns Health" in the Studio. The webhook fired and the build deployed, but the site didn't change. Cloudflare's log said "No updated asset files": the HTML was identical.
+- Cause: the build never read the brand document. Display names were hard-coded in `lib/brands.ts`; the brand's logo and default SEO fields were also ignored. Editors could change three fields with no effect. No test could catch it, because fixtures and code agreed with each other. Only a real edit in the CMS exposed it.
+- Fix: the query fetches the brand document, and the name is validated (zod), contract-checked against GROQ, covered by the offline query test, and read via `getBrandName(s)` everywhere it's shown. `name` was removed from the code registry, so the compiler found every place that used it. The unused logo and default SEO fields were removed from the schema (no brand had values, so no migration).
+- Found on the way: `pnpm typegen` failed on its second run because the Sanity CLI no longer overwrites `schema.json`. CI never saw it, because it always starts clean. Added `--force`.
+- The user also tried to unpublish the brand. Sanity warns about the 7 referencing documents but allows it ("Unpublish anyway"), which corrected my claim that it would be blocked. Deferred: the user wants to test it on a new brand.

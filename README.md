@@ -240,7 +240,7 @@ blocks-lab/
 
 ### Documents
 
-- **`brand`**: name, slug, logo, default SEO. Every other document references a brand.
+- **`brand`**: name and slug. The name is what the site shows in the header, footer and switcher; the look (colors, fonts, density) stays in code. Every other document references a brand.
 - **`page`**: title, slug, brand (reference), `blocks[]`, SEO.
 - **`navigation`**: one per brand. Nested links (max depth 2). Internal links are _references_ to pages, so renaming a slug never breaks navigation.
 - **`siteSettings`**: one per brand. Footer, social links, announcement bar.

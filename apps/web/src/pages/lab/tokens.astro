@@ -6,6 +6,9 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Container } from "@/components/ui/container";
 import { brandList, brands } from "@/lib/brands";
+import { getBrandNames } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 
 const files = import.meta.glob<string>("/src/styles/brands/*.css", {
   query: "?raw",
@@ -52,7 +55,7 @@ const isColor = (value: string) => value.startsWith("oklch(");
             </th>
             {brandList.map((brand) => (
               <th scope="col" class="px-4 py-3 font-medium">
-                {brand.name}
+                {brandNames[brand.slug]}
               </th>
             ))}
           </tr>

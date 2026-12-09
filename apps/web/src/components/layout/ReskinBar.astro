@@ -5,6 +5,9 @@
  * for showing that a brand is nothing but CSS variables. ~300 bytes of JS.
  */
 import { brandList, type BrandSlug } from "@/lib/brands";
+import { getBrandNames } from "@/lib/content";
+
+const brandNames = await getBrandNames();
 
 interface Props {
   current: BrandSlug;
@@ -25,7 +28,7 @@ const { current } = Astro.props;
         aria-pressed={brand.slug === current ? "true" : "false"}
         class="rounded-(--button-radius) border px-2.5 py-1 font-medium transition-colors hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
       >
-        {brand.name}
+        {brandNames[brand.slug]}
       </button>
     ))}
   </div>
