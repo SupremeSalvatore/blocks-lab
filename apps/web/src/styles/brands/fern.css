@@ -1,0 +1,34 @@
+/* Fern Health: calm, friendly, balanced with large type. Variables only. */
+[data-brand="fern"] {
+  --background: oklch(0.985 0.01 150);
+  --foreground: oklch(0.25 0.03 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.03 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.03 160);
+  --primary: oklch(0.47 0.08 155);
+  --primary-foreground: oklch(0.99 0.005 150);
+  --secondary: oklch(0.94 0.025 150);
+  --secondary-foreground: oklch(0.3 0.05 160);
+  --muted: oklch(0.95 0.015 150);
+  --muted-foreground: oklch(0.45 0.03 160);
+  --accent: oklch(0.91 0.05 145);
+  --accent-foreground: oklch(0.28 0.05 160);
+  --destructive: oklch(0.52 0.2 27);
+  --border: oklch(0.89 0.02 150);
+  --input: oklch(0.89 0.02 150);
+  --ring: oklch(0.55 0.09 155);
+
+  --radius: 1rem;
+  --button-radius: 9999px;
+
+  --font-heading: var(--font-montserrat);
+  --font-body: var(--font-montserrat);
+
+  --section-spacing: clamp(4rem, 8vw, 7rem);
+  --container-max: 68rem;
+  --grid-cols-desktop: 2;
+  --grid-cols-wide: 3;
+  --grid-gap: clamp(1.25rem, 2.5vw, 2rem);
+  --type-scale-ratio: 1.333;
+}

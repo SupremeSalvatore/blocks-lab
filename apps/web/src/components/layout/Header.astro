@@ -1,0 +1,106 @@
+---
+import { Container } from "@/components/ui/container";
+import BrandSwitcher from "@/components/layout/BrandSwitcher.astro";
+import NavLink from "@/components/layout/NavLink.astro";
+import Menu from "@lucide/astro/icons/menu";
+import type { Brand } from "@/lib/brands";
+import type { Navigation, SiteSettings } from "@/lib/content/schema";
+import { pagePath } from "@/lib/content/fixtures";
+
+interface Props {
+  brand: Brand;
+  navigation: Navigation;
+  settings: SiteSettings;
+  slug: string;
+}
+
+const { brand, navigation, settings, slug } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+{settings.announcement && (
+  <div class="bg-primary text-center text-sm text-primary-foreground">
+    <Container class="py-2">
+      {settings.announcement.text}{" "}
+      {settings.announcement.link && (
+        <a
+          href={settings.announcement.link.href}
+          class="font-semibold underline underline-offset-4"
+        >
+          {settings.announcement.link.label}
+        </a>
+      )}
+    </Container>
+  </div>
+)}
+<header class="border-b bg-background">
+  <Container class="flex h-16 items-center justify-between gap-4">
+    <a href={pagePath(brand.slug, "home")} class="font-heading text-lg font-bold text-foreground">
+      {brand.name}
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {navigation.items.map((item) =>
+          item.children.length > 0 ? (
+            <li class="relative">
+              <details class="group">
+                <summary class="cursor-pointer list-none rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">
+                  {item.label}
+                </summary>
+                <ul class="absolute top-full left-0 z-20 mt-1 min-w-48 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md">
+                  <li>
+                    <NavLink link={item} currentPath={currentPath} class="block" />
+                  </li>
+                  {item.children.map((child) => (
+                    <li>
+                      <NavLink link={child} currentPath={currentPath} class="block" />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li>
+              <NavLink link={item} currentPath={currentPath} />
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <BrandSwitcher current={brand.slug} slug={slug} class="hidden sm:flex" />
+      <details class="relative md:hidden">
+        <summary
+          class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md hover:bg-muted"
+          aria-label="Menu"
+        >
+          <Menu aria-hidden="true" class="size-5" />
+        </summary>
+        <nav
+          aria-label="Mobile"
+          class="absolute top-full right-0 z-20 mt-2 w-64 rounded-lg border bg-popover p-2 text-popover-foreground shadow-md"
+        >
+          <ul class="flex flex-col">
+            {navigation.items.map((item) => (
+              <li>
+                <NavLink link={item} currentPath={currentPath} class="block" />
+                {item.children.length > 0 && (
+                  <ul class="ml-3 border-l pl-2">
+                    {item.children.map((child) => (
+                      <li>
+                        <NavLink link={child} currentPath={currentPath} class="block" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <BrandSwitcher current={brand.slug} slug={slug} class="mt-2 border-t pt-2 sm:hidden" />
+        </nav>
+      </details>
+    </div>
+  </Container>
+</header>

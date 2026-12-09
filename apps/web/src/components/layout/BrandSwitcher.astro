@@ -1,0 +1,31 @@
+---
+import { brandList, type BrandSlug } from "@/lib/brands";
+import { getPage } from "@/lib/content";
+import { pagePath } from "@/lib/content/fixtures";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  current: BrandSlug;
+  /** Slug of the current page, so switching keeps you on the same page if the other brand has it. */
+  slug?: string;
+  class?: string;
+}
+
+const { current, slug = "home", class: className = "" } = Astro.props;
+const links = brandList.map((brand) => ({
+  ...brand,
+  href: pagePath(brand.slug, getPage(brand.slug, slug) ? slug : "home"),
+}));
+---
+
+<nav aria-label="Switch brand" class={cn("flex items-center gap-1 text-sm", className)}>
+  {links.map((brand) => (
+    <a
+      href={brand.href}
+      aria-current={brand.slug === current ? "page" : undefined}
+      class="rounded-(--button-radius) px-2.5 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground"
+    >
+      {brand.name.split(" ")[0]}
+    </a>
+  ))}
+</nav>

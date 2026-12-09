@@ -1,0 +1,12 @@
+{
+  "extends": ["astro/tsconfigs/strict", "@block-lab/tsconfig/base.json"],
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@fixtures/*": ["fixtures/*"]
+    }
+  }
+}

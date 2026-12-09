@@ -1,0 +1,45 @@
+---
+/**
+ * Demo mode: swaps data-brand on <html> so the same content re-skins live.
+ * Production pages are already rendered per brand server-side; this is only
+ * for showing that a brand is nothing but CSS variables. ~300 bytes of JS.
+ */
+import { brandList, type BrandSlug } from "@/lib/brands";
+
+interface Props {
+  current: BrandSlug;
+}
+
+const { current } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-2 text-sm" data-reskin>
+  <span id="reskin-label" class="text-muted-foreground">
+    Re-skin this page:
+  </span>
+  <div role="group" aria-labelledby="reskin-label" class="flex flex-wrap gap-1">
+    {brandList.map((brand) => (
+      <button
+        type="button"
+        data-reskin-brand={brand.slug}
+        aria-pressed={brand.slug === current ? "true" : "false"}
+        class="rounded-(--button-radius) border px-2.5 py-1 font-medium transition-colors hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+      >
+        {brand.name}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-reskin-brand]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const brand = button.dataset.reskinBrand;
+      if (!brand) return;
+      document.documentElement.dataset.brand = brand;
+      document.querySelectorAll("[data-reskin-brand]").forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+    });
+  });
+</script>

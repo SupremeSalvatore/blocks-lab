@@ -1,0 +1,8 @@
+{
+  "_id": "brand.volt",
+  "_type": "brand",
+  "name": "Volt Fintech",
+  "slug": {
+    "current": "volt"
+  }
+}

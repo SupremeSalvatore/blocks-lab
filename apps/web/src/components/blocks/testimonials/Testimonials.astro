@@ -1,0 +1,58 @@
+---
+import { Container } from "@/components/ui/container";
+import { Card, CardContent } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import BlockHeader from "@/components/blocks/shared/BlockHeader.astro";
+import type { TestimonialsBlock } from "@/lib/content/schema";
+
+interface Props {
+  block: TestimonialsBlock;
+}
+
+const { block } = Astro.props;
+const headingId = `${block._key}-heading`;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+---
+
+<BlockSection settings={block.settings} blockType="testimonials" labelledBy={headingId}>
+  <Container>
+    <BlockHeader id={headingId} heading={block.heading} />
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-grid">
+      {block.testimonials.map((t) => (
+        <li class="flex">
+          <Card class="w-full justify-between">
+            <CardContent>
+              <figure class="flex flex-col gap-6">
+                <blockquote class="text-lead text-card-foreground">
+                  <p>“{t.quote}”</p>
+                </blockquote>
+                <figcaption class="flex items-center gap-3">
+                  <Avatar size="lg">
+                    <AvatarFallback class="bg-secondary font-semibold text-secondary-foreground">
+                      <span aria-hidden="true">{initials(t.author)}</span>
+                    </AvatarFallback>
+                  </Avatar>
+                  <span class="flex flex-col text-sm">
+                    <span class="font-semibold text-foreground">{t.author}</span>
+                    {(t.role || t.company) && (
+                      <span class="text-muted-foreground">
+                        {[t.role, t.company].filter(Boolean).join(", ")}
+                      </span>
+                    )}
+                  </span>
+                </figcaption>
+              </figure>
+            </CardContent>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</BlockSection>

@@ -1,0 +1,49 @@
+{
+  "_id": "fern.siteSettings",
+  "_type": "siteSettings",
+  "brand": {
+    "_ref": "brand.fern"
+  },
+  "tagline": "Calm, unhurried care. A fictional health brand created for the Block Lab demo.",
+  "footerLinks": [
+    {
+      "label": "Home",
+      "internal": {
+        "_ref": "fern.page.home"
+      }
+    },
+    {
+      "label": "About",
+      "internal": {
+        "_ref": "fern.page.about"
+      }
+    },
+    {
+      "label": "FAQ",
+      "external": "/fern/#faq"
+    },
+    {
+      "label": "All brands",
+      "external": "/"
+    }
+  ],
+  "social": [
+    {
+      "label": "Mastodon",
+      "external": "https://example.com/fern/mastodon"
+    },
+    {
+      "label": "LinkedIn",
+      "external": "https://example.com/fern/linkedin"
+    }
+  ],
+  "announcement": {
+    "text": "Evening appointments now available on weekdays.",
+    "link": {
+      "label": "Learn more",
+      "internal": {
+        "_ref": "fern.page.about"
+      }
+    }
+  }
+}

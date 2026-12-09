@@ -1,0 +1,33 @@
+/* Volt Fintech: sharp, technical, dense. Variables only. */
+[data-brand="volt"] {
+  --background: oklch(0.99 0.003 255);
+  --foreground: oklch(0.18 0.02 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 255);
+  --primary: oklch(0.52 0.22 262);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.015 255);
+  --secondary-foreground: oklch(0.25 0.04 255);
+  --muted: oklch(0.96 0.008 255);
+  --muted-foreground: oklch(0.47 0.03 255);
+  --accent: oklch(0.93 0.04 255);
+  --accent-foreground: oklch(0.3 0.12 262);
+  --destructive: oklch(0.52 0.2 27);
+  --border: oklch(0.9 0.01 255);
+  --input: oklch(0.9 0.01 255);
+  --ring: oklch(0.58 0.2 262);
+
+  --radius: 0.25rem;
+
+  --font-heading: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+
+  --section-spacing: clamp(3rem, 6vw, 5rem);
+  --container-max: 80rem;
+  --grid-cols-desktop: 3;
+  --grid-cols-wide: 4;
+  --grid-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  --type-scale-ratio: 1.2;
+}

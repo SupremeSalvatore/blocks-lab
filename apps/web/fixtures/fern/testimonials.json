@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "fern.testimonial.1",
+    "_type": "testimonial",
+    "quote": "For the first time, I did not feel rushed. She asked about my sleep, my work, everything.",
+    "author": "Amira Haddad",
+    "role": "Patient"
+  },
+  {
+    "_id": "fern.testimonial.2",
+    "_type": "testimonial",
+    "quote": "Booking took two minutes and I spoke to someone the same afternoon.",
+    "author": "Leo Park",
+    "role": "Patient"
+  },
+  {
+    "_id": "fern.testimonial.3",
+    "_type": "testimonial",
+    "quote": "As a clinician, having time with each person is why I joined.",
+    "author": "Dr. Sofia Marin",
+    "role": "Family physician",
+    "company": "Fern Health"
+  }
+]

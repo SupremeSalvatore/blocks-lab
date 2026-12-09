@@ -1,0 +1,40 @@
+{
+  "_id": "volt.siteSettings",
+  "_type": "siteSettings",
+  "brand": {
+    "_ref": "brand.volt"
+  },
+  "tagline": "Payments infrastructure for finance teams. A fictional company built for this demo.",
+  "footerLinks": [
+    {
+      "label": "Home",
+      "internal": {
+        "_ref": "volt.page.home"
+      }
+    },
+    {
+      "label": "About",
+      "internal": {
+        "_ref": "volt.page.about"
+      }
+    },
+    {
+      "label": "FAQ",
+      "external": "/volt/#faq"
+    },
+    {
+      "label": "All brands",
+      "external": "/"
+    }
+  ],
+  "social": [
+    {
+      "label": "Mastodon",
+      "external": "https://example.com/volt/mastodon"
+    },
+    {
+      "label": "LinkedIn",
+      "external": "https://example.com/volt/linkedin"
+    }
+  ]
+}

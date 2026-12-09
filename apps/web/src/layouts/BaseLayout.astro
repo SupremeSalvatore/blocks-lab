@@ -1,0 +1,53 @@
+---
+import { Font } from "astro:assets";
+import "@/styles/globals.css";
+import { brandList, type Brand } from "@/lib/brands";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Brand whose tokens style the page. Set server-side: no flash, no JS. */
+  brand: Brand;
+}
+
+const { title, description, brand } = Astro.props;
+const fontVariables = [...new Set(brandList.flatMap((b) => [b.fonts.heading, b.fonts.body]))];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-brand={brand.slug}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      /* Only the current brand's heading font is preloaded (likely LCP text).
+         The others are declared but only downloaded if the page uses them. */
+      fontVariables.map((cssVariable) => (
+        <Font
+          cssVariable={cssVariable}
+          preload={cssVariable === brand.fonts.heading ? [{ weight: 700, style: "normal" }] : false}
+        />
+      ))
+    }
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >
+      Skip to content
+    </a>
+    <slot name="header" />
+    <main id="main" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

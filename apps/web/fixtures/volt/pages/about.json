@@ -1,0 +1,104 @@
+{
+  "_id": "volt.page.about",
+  "_type": "page",
+  "title": "About",
+  "slug": {
+    "current": "about"
+  },
+  "brand": {
+    "_ref": "brand.volt"
+  },
+  "seo": {
+    "title": "About Volt Fintech",
+    "description": "Volt started as an internal tool at a payments team that was tired of spreadsheets. Now it is the whole product."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "about-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "We build the plumbing for money",
+      "subheading": "Volt started as an internal tool at a payments team that was tired of spreadsheets. Now it is the whole product.",
+      "image": {
+        "src": "/images/volt/about.svg",
+        "alt": "Blue geometric chart illustration",
+        "width": 1200,
+        "height": 800
+      },
+      "layout": "split"
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "about-values",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "How we work",
+      "features": [
+        {
+          "_key": "v1",
+          "icon": "shield",
+          "title": "Security is the product",
+          "text": "Every release passes a security review before it ships."
+        },
+        {
+          "_key": "v2",
+          "icon": "chart-line",
+          "title": "Measured, not guessed",
+          "text": "Every number on our site comes from production metrics."
+        },
+        {
+          "_key": "v3",
+          "icon": "users",
+          "title": "Small, senior teams",
+          "text": "Engineers talk directly to the finance teams who use Volt."
+        },
+        {
+          "_key": "v4",
+          "icon": "zap",
+          "title": "Fast by design",
+          "text": "Latency budgets are part of every feature spec."
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "about-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "What finance teams say",
+      "testimonials": [
+        {
+          "_ref": "volt.testimonial.1"
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "about-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false
+      },
+      "heading": "Work on infrastructure that matters",
+      "text": "We are hiring engineers who like correctness more than hype.",
+      "cta": {
+        "label": "See open roles",
+        "internal": {
+          "_ref": "volt.page.home"
+        }
+      },
+      "tone": "default"
+    }
+  ]
+}

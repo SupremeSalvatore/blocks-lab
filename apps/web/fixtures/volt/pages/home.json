@@ -1,0 +1,310 @@
+{
+  "_id": "volt.page.home",
+  "_type": "page",
+  "title": "Home",
+  "slug": {
+    "current": "home"
+  },
+  "brand": {
+    "_ref": "brand.volt"
+  },
+  "seo": {
+    "title": "Volt Fintech: Payments infrastructure that keeps up with your ledger",
+    "description": "Volt reconciles payouts, cards and transfers in real time, so finance teams close the month in hours instead of days."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "home-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Payments infrastructure that keeps up with your ledger",
+      "subheading": "Volt reconciles payouts, cards and transfers in real time, so finance teams close the month in hours instead of days.",
+      "image": {
+        "src": "/images/volt/hero.svg",
+        "alt": "Blue bar chart illustration with a rising trend line",
+        "width": 1200,
+        "height": 800
+      },
+      "primaryCta": {
+        "label": "Book a demo",
+        "external": "/volt/#get-started"
+      },
+      "secondaryCta": {
+        "label": "About us",
+        "internal": {
+          "_ref": "volt.page.about"
+        }
+      },
+      "layout": "split"
+    },
+    {
+      "_type": "logoCloud",
+      "_key": "home-logos",
+      "settings": {
+        "spacingTop": "none",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Trusted by finance teams at",
+      "marquee": true,
+      "logos": [
+        {
+          "_key": "logo-orbitale",
+          "name": "Orbitale",
+          "image": {
+            "src": "/images/logos/orbitale.svg",
+            "alt": "Orbitale",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-tessellate",
+          "name": "Tessellate",
+          "image": {
+            "src": "/images/logos/tessellate.svg",
+            "alt": "Tessellate",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-brightmoor",
+          "name": "Brightmoor",
+          "image": {
+            "src": "/images/logos/brightmoor.svg",
+            "alt": "Brightmoor",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-kestrel-labs",
+          "name": "Kestrel Labs",
+          "image": {
+            "src": "/images/logos/kestrel-labs.svg",
+            "alt": "Kestrel Labs",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-harbor-nine",
+          "name": "Harbor Nine",
+          "image": {
+            "src": "/images/logos/harbor-nine.svg",
+            "alt": "Harbor Nine",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-quillfield",
+          "name": "Quillfield",
+          "image": {
+            "src": "/images/logos/quillfield.svg",
+            "alt": "Quillfield",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-pinecrest",
+          "name": "Pinecrest",
+          "image": {
+            "src": "/images/logos/pinecrest.svg",
+            "alt": "Pinecrest",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-lumen-co",
+          "name": "Lumen & Co",
+          "image": {
+            "src": "/images/logos/lumen-co.svg",
+            "alt": "Lumen & Co",
+            "width": 200,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "home-features",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "features"
+      },
+      "heading": "Built for the boring, critical parts",
+      "intro": "Everything you need to move money, and prove where it went.",
+      "features": [
+        {
+          "_key": "f1",
+          "icon": "zap",
+          "title": "Real-time ledger",
+          "text": "Every transaction lands in a double-entry ledger within 200 ms."
+        },
+        {
+          "_key": "f2",
+          "icon": "shield",
+          "title": "Audit trail by default",
+          "text": "Immutable event history, exportable for auditors in one click."
+        },
+        {
+          "_key": "f3",
+          "icon": "lock",
+          "title": "Role-based access",
+          "text": "Granular permissions, SSO and approval flows for every payout."
+        },
+        {
+          "_key": "f4",
+          "icon": "chart-line",
+          "title": "Cash-flow forecasting",
+          "text": "Projections based on your actual payment patterns, not guesses."
+        },
+        {
+          "_key": "f5",
+          "icon": "globe",
+          "title": "34 currencies",
+          "text": "Hold, convert and pay out across 34 currencies from one account."
+        },
+        {
+          "_key": "f6",
+          "icon": "clock",
+          "title": "Same-day payouts",
+          "text": "Initiate before 3 pm and funds settle the same business day."
+        },
+        {
+          "_key": "f7",
+          "icon": "users",
+          "title": "Team workflows",
+          "text": "Comment, approve and assign exceptions without leaving Volt."
+        },
+        {
+          "_key": "f8",
+          "icon": "sparkles",
+          "title": "Smart matching",
+          "text": "Automatic reconciliation catches 96% of matches without rules."
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "_key": "home-stats",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Volt in numbers",
+      "stats": [
+        {
+          "_key": "s1",
+          "value": "99.99%",
+          "label": "API uptime"
+        },
+        {
+          "_key": "s2",
+          "value": "200 ms",
+          "label": "Ledger latency"
+        },
+        {
+          "_key": "s3",
+          "value": "34",
+          "label": "Currencies"
+        },
+        {
+          "_key": "s4",
+          "value": "96%",
+          "label": "Auto-matched"
+        },
+        {
+          "_key": "s5",
+          "value": "2.1k",
+          "label": "Finance teams"
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "home-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "What finance teams say",
+      "testimonials": [
+        {
+          "_ref": "volt.testimonial.1"
+        },
+        {
+          "_ref": "volt.testimonial.2"
+        },
+        {
+          "_ref": "volt.testimonial.3"
+        }
+      ]
+    },
+    {
+      "_type": "faq",
+      "_key": "home-faq",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "faq"
+      },
+      "heading": "Frequently asked questions",
+      "items": [
+        {
+          "_key": "q1",
+          "question": "How long does onboarding take?",
+          "answer": "Most teams are live within two weeks. You get a dedicated implementation engineer for the first 30 days."
+        },
+        {
+          "_key": "q2",
+          "question": "Is my money safeguarded?",
+          "answer": "Funds are held in segregated accounts at partner banks. Volt is a fictional company, so in this demo, the money is imaginary too."
+        },
+        {
+          "_key": "q3",
+          "question": "Can Volt connect to our accounting software?",
+          "answer": "Yes. Volt syncs with the major accounting platforms and exposes a full REST API and webhooks for everything else."
+        },
+        {
+          "_key": "q4",
+          "question": "What does it cost?",
+          "answer": "Plans start with a flat monthly fee plus a small per-transaction charge. Volume pricing is available above 10,000 transactions a month."
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "home-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false,
+        "anchor": "get-started"
+      },
+      "heading": "See your ledger reconcile itself",
+      "text": "Book a 30-minute demo with real data from a sandbox account.",
+      "cta": {
+        "label": "Book a demo",
+        "internal": {
+          "_ref": "volt.page.about"
+        }
+      },
+      "tone": "inverted"
+    }
+  ]
+}

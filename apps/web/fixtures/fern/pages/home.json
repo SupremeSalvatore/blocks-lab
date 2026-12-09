@@ -1,0 +1,241 @@
+{
+  "_id": "fern.page.home",
+  "_type": "page",
+  "title": "Home",
+  "slug": {
+    "current": "home"
+  },
+  "brand": {
+    "_ref": "brand.fern"
+  },
+  "seo": {
+    "title": "Fern Health: Healthcare that feels like a conversation",
+    "description": "Book a calm, unhurried video visit with a clinician who has time to listen. Most appointments are available the same day."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "home-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Healthcare that feels like a conversation",
+      "subheading": "Book a calm, unhurried video visit with a clinician who has time to listen. Most appointments are available the same day.",
+      "image": {
+        "src": "/images/fern/hero.svg",
+        "alt": "Sage green leaf illustration inside soft overlapping circles",
+        "width": 1200,
+        "height": 800
+      },
+      "primaryCta": {
+        "label": "Book a visit",
+        "external": "/fern/#get-started"
+      },
+      "secondaryCta": {
+        "label": "About us",
+        "internal": {
+          "_ref": "fern.page.about"
+        }
+      },
+      "layout": "centered"
+    },
+    {
+      "_type": "logoCloud",
+      "_key": "home-logos",
+      "settings": {
+        "spacingTop": "none",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Partnered with",
+      "marquee": false,
+      "logos": [
+        {
+          "_key": "logo-harbor-nine",
+          "name": "Harbor Nine",
+          "image": {
+            "src": "/images/logos/harbor-nine.svg",
+            "alt": "Harbor Nine",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-pinecrest",
+          "name": "Pinecrest",
+          "image": {
+            "src": "/images/logos/pinecrest.svg",
+            "alt": "Pinecrest",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-lumen-co",
+          "name": "Lumen & Co",
+          "image": {
+            "src": "/images/logos/lumen-co.svg",
+            "alt": "Lumen & Co",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-brightmoor",
+          "name": "Brightmoor",
+          "image": {
+            "src": "/images/logos/brightmoor.svg",
+            "alt": "Brightmoor",
+            "width": 200,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "home-features",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "features"
+      },
+      "heading": "Care that fits around you",
+      "features": [
+        {
+          "_key": "f1",
+          "icon": "heart",
+          "title": "Unhurried visits",
+          "text": "Every appointment is at least 25 minutes. No one is watching a clock."
+        },
+        {
+          "_key": "f2",
+          "icon": "clock",
+          "title": "Same-day appointments",
+          "text": "Most people see a clinician within a few hours of booking."
+        },
+        {
+          "_key": "f3",
+          "icon": "users",
+          "title": "One care team",
+          "text": "See the same clinician each time, so you never repeat your story."
+        },
+        {
+          "_key": "f4",
+          "icon": "lock",
+          "title": "Private by design",
+          "text": "Your records are encrypted and only shared with your permission."
+        },
+        {
+          "_key": "f5",
+          "icon": "leaf",
+          "title": "Whole-person care",
+          "text": "Sleep, stress and nutrition are part of every conversation, not an afterthought."
+        },
+        {
+          "_key": "f6",
+          "icon": "sparkles",
+          "title": "Clear next steps",
+          "text": "Every visit ends with a short written plan you can read again later."
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "_key": "home-stats",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "stats": [
+        {
+          "_key": "s1",
+          "value": "25 min",
+          "label": "Minimum visit length"
+        },
+        {
+          "_key": "s2",
+          "value": "3 h",
+          "label": "Median wait for a visit"
+        },
+        {
+          "_key": "s3",
+          "value": "94%",
+          "label": "Would recommend Fern"
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "home-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "In their words",
+      "testimonials": [
+        {
+          "_ref": "fern.testimonial.1"
+        },
+        {
+          "_ref": "fern.testimonial.2"
+        },
+        {
+          "_ref": "fern.testimonial.3"
+        }
+      ]
+    },
+    {
+      "_type": "faq",
+      "_key": "home-faq",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "faq"
+      },
+      "heading": "Good to know",
+      "items": [
+        {
+          "_key": "q1",
+          "question": "Is Fern a real healthcare provider?",
+          "answer": "No. Fern Health is a fictional brand created for this demo. Please contact a real healthcare provider for medical advice."
+        },
+        {
+          "_key": "q2",
+          "question": "What can I book a visit for?",
+          "answer": "In this fictional world: general check-ins, sleep, stress, minor illnesses and follow-ups."
+        },
+        {
+          "_key": "q3",
+          "question": "Can I choose my clinician?",
+          "answer": "Yes. You can pick a clinician when you book, and keep seeing them for follow-ups."
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "home-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false,
+        "anchor": "get-started"
+      },
+      "heading": "Take a breath. Book a visit.",
+      "text": "Your first visit includes a 10-minute follow-up message thread at no extra cost.",
+      "cta": {
+        "label": "Book a visit",
+        "internal": {
+          "_ref": "fern.page.about"
+        }
+      },
+      "tone": "default"
+    }
+  ]
+}

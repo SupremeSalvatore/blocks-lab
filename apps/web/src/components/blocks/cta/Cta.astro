@@ -1,0 +1,41 @@
+---
+import { Container } from "@/components/ui/container";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import LinkButton from "@/components/blocks/shared/LinkButton.astro";
+import type { CtaBlock } from "@/lib/content/schema";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  block: CtaBlock;
+}
+
+const { block } = Astro.props;
+const headingId = `${block._key}-heading`;
+const inverted = block.tone === "inverted";
+---
+
+<BlockSection
+  settings={block.settings}
+  blockType="cta"
+  labelledBy={headingId}
+  class={cn(inverted && "bg-primary text-primary-foreground")}
+>
+  <Container>
+    <div
+      class={cn(
+        "flex flex-col items-center gap-6 text-center",
+        !inverted && "rounded-3xl bg-secondary px-gutter py-section text-secondary-foreground",
+      )}
+    >
+      <h2 id={headingId} class="max-w-2xl text-h2 font-bold">
+        {block.heading}
+      </h2>
+      {block.text && (
+        <p class={cn("text-lead max-w-prose", !inverted && "text-muted-foreground")}>
+          {block.text}
+        </p>
+      )}
+      <LinkButton link={block.cta} variant={inverted ? "secondary" : "default"} />
+    </div>
+  </Container>
+</BlockSection>

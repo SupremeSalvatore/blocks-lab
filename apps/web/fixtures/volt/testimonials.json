@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "volt.testimonial.1",
+    "_type": "testimonial",
+    "quote": "Month-end close went from six days to one afternoon. I have stopped dreading the last week of the month.",
+    "author": "Daniel Brooks",
+    "role": "Head of Finance",
+    "company": "Orbitale"
+  },
+  {
+    "_id": "volt.testimonial.2",
+    "_type": "testimonial",
+    "quote": "The audit export alone saved us two weeks during our last review.",
+    "author": "Priya Natarajan",
+    "role": "Controller",
+    "company": "Tessellate"
+  },
+  {
+    "_id": "volt.testimonial.3",
+    "_type": "testimonial",
+    "quote": "The API is the first payments API our engineers did not complain about.",
+    "author": "Jonas Weber",
+    "role": "CTO",
+    "company": "Brightmoor"
+  }
+]

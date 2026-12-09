@@ -1,0 +1,8 @@
+{
+  "_id": "brand.northwind",
+  "_type": "brand",
+  "name": "Northwind Coffee",
+  "slug": {
+    "current": "northwind"
+  }
+}

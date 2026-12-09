@@ -1,0 +1,55 @@
+---
+/**
+ * Maps each CMS block `_type` to its component. Adding a block means adding
+ * one entry here (the `new-block` skill does it).
+ */
+import { Hero } from "@/components/blocks/hero";
+import { FeatureGrid } from "@/components/blocks/feature-grid";
+import { LogoCloud } from "@/components/blocks/logo-cloud";
+import { Testimonials } from "@/components/blocks/testimonials";
+import { Stats } from "@/components/blocks/stats";
+import { Faq } from "@/components/blocks/faq";
+import { Cta } from "@/components/blocks/cta";
+import type { PageBlock } from "@/lib/content/schema";
+
+interface Props {
+  blocks: PageBlock[];
+  /**
+   * Rendering blocks outside a real page (e.g. /lab): no image claims LCP
+   * priority and the hero uses an h2, so the host page keeps a single h1.
+   */
+  standalone?: boolean;
+}
+
+const { blocks, standalone = false } = Astro.props;
+const visible = blocks.filter((block) => !block.settings.hidden);
+---
+
+{visible.map((block, index) => {
+  switch (block._type) {
+    case "hero":
+      return (
+        <Hero
+          block={block}
+          priority={!standalone && index === 0}
+          headingLevel={standalone ? 2 : 1}
+        />
+      );
+    case "featureGrid":
+      return <FeatureGrid block={block} />;
+    case "logoCloud":
+      return <LogoCloud block={block} />;
+    case "testimonials":
+      return <Testimonials block={block} />;
+    case "stats":
+      return <Stats block={block} />;
+    case "faq":
+      return <Faq block={block} />;
+    case "cta":
+      return <Cta block={block} />;
+    default: {
+      const unknown: never = block;
+      throw new Error(`No component registered for block ${JSON.stringify(unknown)}`);
+    }
+  }
+})}

@@ -1,0 +1,49 @@
+{
+  "_id": "northwind.siteSettings",
+  "_type": "siteSettings",
+  "brand": {
+    "_ref": "brand.northwind"
+  },
+  "tagline": "Small-batch coffee, roasted to order. Fictional, but delicious in spirit.",
+  "footerLinks": [
+    {
+      "label": "Home",
+      "internal": {
+        "_ref": "northwind.page.home"
+      }
+    },
+    {
+      "label": "About",
+      "internal": {
+        "_ref": "northwind.page.about"
+      }
+    },
+    {
+      "label": "FAQ",
+      "external": "/northwind/#faq"
+    },
+    {
+      "label": "All brands",
+      "external": "/"
+    }
+  ],
+  "social": [
+    {
+      "label": "Mastodon",
+      "external": "https://example.com/northwind/mastodon"
+    },
+    {
+      "label": "LinkedIn",
+      "external": "https://example.com/northwind/linkedin"
+    }
+  ],
+  "announcement": {
+    "text": "Winter blend is back for a limited run.",
+    "link": {
+      "label": "Read the notes",
+      "internal": {
+        "_ref": "northwind.page.about"
+      }
+    }
+  }
+}

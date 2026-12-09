@@ -1,0 +1,93 @@
+---
+/**
+ * Reads the brand CSS files at build time and lists every token side by side.
+ * Swatches render inside a data-brand wrapper, so they show the real computed values.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/container";
+import { brandList, brands } from "@/lib/brands";
+
+const files = import.meta.glob<string>("/src/styles/brands/*.css", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const tokensByBrand = new Map(
+  brandList.map((brand) => {
+    const css = files[`/src/styles/brands/${brand.slug}.css`] ?? "";
+    const tokens = new Map(
+      [...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1] ?? "", (m[2] ?? "").trim()]),
+    );
+    return [brand.slug, tokens] as const;
+  }),
+);
+const tokenNames = [...new Set([...tokensByBrand.values()].flatMap((t) => [...t.keys()]))];
+const isColor = (value: string) => value.startsWith("oklch(");
+---
+
+<BaseLayout
+  title="Lab: tokens"
+  description="Every semantic token per brand, side by side."
+  brand={brands.volt}
+>
+  <Container class="py-section">
+    <h1 class="text-display font-bold">Tokens</h1>
+    <p class="text-lead mt-4 max-w-prose text-muted-foreground">
+      Brands set semantic tokens only. Components read them through utilities like
+      <code>bg-primary</code>, <code>font-heading</code> and <code>py-section</code>.
+    </p>
+    <div
+      class="mt-10 overflow-x-auto rounded-xl border"
+      role="region"
+      aria-label="Token table (scrolls horizontally)"
+      tabindex="0"
+    >
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Token values per brand</caption>
+        <thead class="bg-muted text-muted-foreground">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-medium">
+              Token
+            </th>
+            {brandList.map((brand) => (
+              <th scope="col" class="px-4 py-3 font-medium">
+                {brand.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {tokenNames.map((name) => (
+            <tr class="border-t">
+              <th scope="row" class="px-4 py-3 font-mono font-normal whitespace-nowrap">
+                --{name}
+              </th>
+              {brandList.map((brand) => {
+                const value = tokensByBrand.get(brand.slug)?.get(name);
+                return (
+                  <td data-brand={brand.slug} class="bg-background px-4 py-3 text-foreground">
+                    {value ? (
+                      <span class="flex items-center gap-2">
+                        {isColor(value) && (
+                          <span
+                            aria-hidden="true"
+                            class="size-5 shrink-0 rounded border"
+                            style={`background: var(--${name})`}
+                          />
+                        )}
+                        <code class="font-mono text-xs">{value}</code>
+                      </span>
+                    ) : (
+                      <span class="text-muted-foreground">(default)</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Container>
+</BaseLayout>

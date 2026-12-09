@@ -1,0 +1,8 @@
+{
+  "_id": "brand.fern",
+  "_type": "brand",
+  "name": "Fern Health",
+  "slug": {
+    "current": "fern"
+  }
+}

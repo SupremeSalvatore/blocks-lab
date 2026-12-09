@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
+import BlockRenderer from "@/components/BlockRenderer.astro";
+import { brands, type BrandSlug } from "@/lib/brands";
+import { getAllPageRoutes, getNavigation, getSiteSettings } from "@/lib/content";
+import type { Page } from "@/lib/content/schema";
+
+export function getStaticPaths() {
+  return getAllPageRoutes().map(({ brand, page }) => ({
+    params: { brand, slug: page.slug === "home" ? undefined : page.slug },
+    props: { brandSlug: brand, page },
+  }));
+}
+
+interface Props {
+  brandSlug: BrandSlug;
+  page: Page;
+}
+
+const { brandSlug, page } = Astro.props;
+const brand = brands[brandSlug];
+const navigation = getNavigation(brandSlug);
+const settings = getSiteSettings(brandSlug);
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} brand={brand}>
+  <Header
+    slot="header"
+    brand={brand}
+    navigation={navigation}
+    settings={settings}
+    slug={page.slug}
+  />
+  <BlockRenderer blocks={page.blocks} />
+  <Footer slot="footer" brand={brand} settings={settings} />
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+/**
+ * Outer wrapper every block renders into. Applies the editor's blockSettings
+ * (anchor + spacing) using density tokens, so spacing follows the brand.
+ */
+import type { BlockSettings } from "@/lib/content/schema";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  settings: BlockSettings;
+  blockType: string;
+  labelledBy?: string | undefined;
+  class?: string;
+}
+
+const { settings, blockType, labelledBy, class: className = "" } = Astro.props;
+
+const top = { none: "pt-0", default: "pt-section", large: "pt-section-lg" }[settings.spacingTop];
+const bottom = { none: "pb-0", default: "pb-section", large: "pb-section-lg" }[
+  settings.spacingBottom
+];
+---
+
+<section
+  id={settings.anchor}
+  data-block={blockType}
+  aria-labelledby={labelledBy}
+  class={cn("@container scroll-mt-20", top, bottom, className)}
+>
+  <slot />
+</section>

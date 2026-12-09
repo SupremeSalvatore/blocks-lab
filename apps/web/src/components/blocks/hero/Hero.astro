@@ -1,0 +1,56 @@
+---
+import { Container } from "@/components/ui/container";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import LinkButton from "@/components/blocks/shared/LinkButton.astro";
+import type { HeroBlock } from "@/lib/content/schema";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  block: HeroBlock;
+  /** True when this hero is the first block, so its image is the likely LCP element. */
+  priority?: boolean;
+  headingLevel?: 1 | 2;
+}
+
+const { block, priority = false, headingLevel = 1 } = Astro.props;
+const Heading = headingLevel === 1 ? "h1" : "h2";
+const headingId = `${block._key}-heading`;
+const split = block.layout === "split";
+---
+
+<BlockSection settings={block.settings} blockType="hero" labelledBy={headingId}>
+  <Container
+    class={cn(
+      "grid items-center gap-grid",
+      split ? "@4xl:grid-cols-2" : "justify-items-center text-center",
+    )}
+  >
+    <div class={cn("flex flex-col gap-6", split ? "items-start" : "max-w-3xl items-center")}>
+      <Heading id={headingId} class="text-display font-bold text-foreground">
+        {block.heading}
+      </Heading>
+      {block.subheading && (
+        <p class="text-lead max-w-prose text-muted-foreground">{block.subheading}</p>
+      )}
+      {(block.primaryCta || block.secondaryCta) && (
+        <div class="flex flex-wrap gap-3">
+          {block.primaryCta && <LinkButton link={block.primaryCta} />}
+          {block.secondaryCta && <LinkButton link={block.secondaryCta} variant="outline" />}
+        </div>
+      )}
+    </div>
+    {block.image && (
+      <img
+        src={block.image.src}
+        alt={block.image.alt}
+        width={block.image.width}
+        height={block.image.height}
+        sizes={split ? "(min-width: 64rem) 50vw, 100vw" : "100vw"}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        decoding={priority ? "sync" : "async"}
+        class={cn("h-auto w-full rounded-2xl", !split && "mt-4")}
+      />
+    )}
+  </Container>
+</BlockSection>

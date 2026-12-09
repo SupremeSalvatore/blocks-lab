@@ -1,0 +1,40 @@
+{
+  "_id": "fern.navigation",
+  "_type": "navigation",
+  "brand": {
+    "_ref": "brand.fern"
+  },
+  "items": [
+    {
+      "_key": "n1",
+      "label": "Home",
+      "internal": {
+        "_ref": "fern.page.home"
+      }
+    },
+    {
+      "_key": "n2",
+      "label": "Features",
+      "external": "/fern/#features"
+    },
+    {
+      "_key": "n3",
+      "label": "About",
+      "internal": {
+        "_ref": "fern.page.about"
+      },
+      "children": [
+        {
+          "_key": "n3a",
+          "label": "FAQ",
+          "external": "/fern/#faq"
+        },
+        {
+          "_key": "n3b",
+          "label": "Care guides",
+          "external": "https://example.com/fern/guides"
+        }
+      ]
+    }
+  ]
+}

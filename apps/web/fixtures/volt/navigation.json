@@ -1,0 +1,40 @@
+{
+  "_id": "volt.navigation",
+  "_type": "navigation",
+  "brand": {
+    "_ref": "brand.volt"
+  },
+  "items": [
+    {
+      "_key": "n1",
+      "label": "Home",
+      "internal": {
+        "_ref": "volt.page.home"
+      }
+    },
+    {
+      "_key": "n2",
+      "label": "Features",
+      "external": "/volt/#features"
+    },
+    {
+      "_key": "n3",
+      "label": "About",
+      "internal": {
+        "_ref": "volt.page.about"
+      },
+      "children": [
+        {
+          "_key": "n3a",
+          "label": "FAQ",
+          "external": "/volt/#faq"
+        },
+        {
+          "_key": "n3b",
+          "label": "Docs",
+          "external": "https://example.com/volt/docs"
+        }
+      ]
+    }
+  ]
+}

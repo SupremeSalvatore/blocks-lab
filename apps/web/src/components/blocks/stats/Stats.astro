@@ -1,0 +1,31 @@
+---
+import { Container } from "@/components/ui/container";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import BlockHeader from "@/components/blocks/shared/BlockHeader.astro";
+import type { StatsBlock } from "@/lib/content/schema";
+
+interface Props {
+  block: StatsBlock;
+}
+
+const { block } = Astro.props;
+const headingId = `${block._key}-heading`;
+---
+
+<BlockSection
+  settings={block.settings}
+  blockType="stats"
+  labelledBy={block.heading ? headingId : undefined}
+>
+  <Container>
+    <BlockHeader id={headingId} heading={block.heading} />
+    <dl class="grid grid-cols-2 gap-grid @2xl:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
+      {block.stats.map((stat) => (
+        <div class="flex flex-col-reverse gap-1 border-l-2 border-primary pl-4">
+          <dt class="text-sm text-muted-foreground">{stat.label}</dt>
+          <dd class="font-heading text-h2 font-bold text-foreground">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</BlockSection>

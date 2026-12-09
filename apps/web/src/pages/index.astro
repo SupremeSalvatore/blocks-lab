@@ -1,0 +1,69 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/container";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { brandList, brands } from "@/lib/brands";
+import { pagePath } from "@/lib/content/fixtures";
+---
+
+<BaseLayout
+  title="Block Lab: one content model, three brands"
+  description="A demo of a multi-brand marketing site built with Astro, Sanity, Tailwind v4 and bejamas/ui."
+  brand={brands.volt}
+>
+  <Container class="flex flex-col gap-12 py-section">
+    <header class="flex max-w-prose flex-col gap-4">
+      <p class="text-sm font-semibold tracking-wide text-primary uppercase">Block Lab</p>
+      <h1 class="text-display font-bold">
+        One content model. Three brands. Zero duplicated components.
+      </h1>
+      <p class="text-lead text-muted-foreground">
+        Every brand below renders the same components from the same block types. They differ only in
+        tokens and content. All brands are fictional.
+      </p>
+    </header>
+
+    <ul class="grid gap-grid md:grid-cols-3" aria-label="Brands">
+      {brandList.map((brand) => (
+        <li data-brand={brand.slug} class="flex bg-transparent">
+          <Card class="w-full bg-background text-foreground">
+            <CardHeader>
+              <CardTitle>
+                <h2 class="text-h3 font-bold">{brand.name}</h2>
+              </CardTitle>
+              <CardDescription>{brand.personality}</CardDescription>
+            </CardHeader>
+            <CardContent class="flex gap-2" aria-hidden="true">
+              <span class="size-8 rounded-full bg-primary" />
+              <span class="size-8 rounded-full bg-secondary" />
+              <span class="size-8 rounded-full bg-accent" />
+              <span class="size-8 rounded-full border bg-muted" />
+            </CardContent>
+            <CardFooter>
+              <Button as="a" href={pagePath(brand.slug, "home")}>
+                Visit {brand.name}
+              </Button>
+            </CardFooter>
+          </Card>
+        </li>
+      ))}
+    </ul>
+
+    <nav aria-label="Lab" class="flex flex-wrap gap-3">
+      <Button as="a" href="/lab/blocks/" variant="outline">
+        Every block in every brand
+      </Button>
+      <Button as="a" href="/lab/tokens/" variant="outline">
+        Token table
+      </Button>
+    </nav>
+  </Container>
+</BaseLayout>

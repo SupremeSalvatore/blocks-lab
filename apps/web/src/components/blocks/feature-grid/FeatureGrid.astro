@@ -1,0 +1,43 @@
+---
+import { Container } from "@/components/ui/container";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import BlockHeader from "@/components/blocks/shared/BlockHeader.astro";
+import { featureIcons } from "@/components/blocks/feature-grid/icons";
+import type { FeatureGridBlock } from "@/lib/content/schema";
+
+interface Props {
+  block: FeatureGridBlock;
+}
+
+const { block } = Astro.props;
+const headingId = `${block._key}-heading`;
+---
+
+<BlockSection settings={block.settings} blockType="featureGrid" labelledBy={headingId}>
+  <Container>
+    <BlockHeader id={headingId} heading={block.heading} intro={block.intro} />
+    {/* Column count comes from brand tokens, not from the editor. Container queries, so the
+        grid adapts to the space the block gets, not just the viewport. */}
+    <ul class="grid gap-grid @xl:grid-cols-2 @4xl:grid-cols-[repeat(var(--grid-cols-desktop),minmax(0,1fr))] @6xl:grid-cols-[repeat(var(--grid-cols-wide),minmax(0,1fr))]">
+      {block.features.map((feature) => {
+        const Icon = featureIcons[feature.icon];
+        return (
+          <li class="flex">
+            <Card class="w-full">
+              <CardHeader class="gap-4">
+                <span class="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                  <Icon aria-hidden="true" class="size-5" />
+                </span>
+                <CardTitle>
+                  <h3 class="text-h3 font-semibold">{feature.title}</h3>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="text-base text-muted-foreground">{feature.text}</CardContent>
+            </Card>
+          </li>
+        );
+      })}
+    </ul>
+  </Container>
+</BlockSection>

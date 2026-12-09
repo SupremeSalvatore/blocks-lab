@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#e9efff"/>
+<rect x="140" y="500" width="56" height="120" rx="6" fill="#2f5be8"/><rect x="230" y="420" width="56" height="200" rx="6" fill="#9db5ff"/><rect x="320" y="460" width="56" height="160" rx="6" fill="#9db5ff"/><rect x="410" y="340" width="56" height="280" rx="6" fill="#2f5be8"/><rect x="500" y="380" width="56" height="240" rx="6" fill="#9db5ff"/><rect x="590" y="260" width="56" height="360" rx="6" fill="#9db5ff"/><rect x="680" y="320" width="56" height="300" rx="6" fill="#2f5be8"/><rect x="770" y="200" width="56" height="420" rx="6" fill="#9db5ff"/><rect x="860" y="240" width="56" height="380" rx="6" fill="#9db5ff"/><rect x="950" y="140" width="56" height="480" rx="6" fill="#2f5be8"/>
+<polyline points="168,480 258,420 348,450 438,330 528,370 618,250 708,300 798,180 888,220 978,120" fill="none" stroke="#141b2e" stroke-width="10" stroke-linejoin="round"/>
+<rect x="60" y="60" width="1080" height="680" rx="12" fill="none" stroke="#2f5be8" stroke-width="4" stroke-dasharray="12 12" opacity=".4"/>
+</svg>

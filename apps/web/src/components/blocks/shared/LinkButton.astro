@@ -1,0 +1,23 @@
+---
+import { Button } from "@/components/ui/button";
+import type { Link } from "@/lib/content/schema";
+
+interface Props {
+  link: Link;
+  variant?: "default" | "secondary" | "outline" | "ghost";
+  class?: string;
+}
+
+const { link, variant = "default", class: className = "" } = Astro.props;
+---
+
+<Button
+  as="a"
+  href={link.href}
+  size="lg"
+  variant={variant}
+  class={className}
+  rel={link.external ? "noopener noreferrer" : undefined}
+>
+  {link.label}
+</Button>

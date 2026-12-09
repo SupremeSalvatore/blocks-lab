@@ -1,0 +1,98 @@
+{
+  "_id": "northwind.page.about",
+  "_type": "page",
+  "title": "About",
+  "slug": {
+    "current": "about"
+  },
+  "brand": {
+    "_ref": "brand.northwind"
+  },
+  "seo": {
+    "title": "About Northwind Coffee",
+    "description": "We started roasting in a borrowed garage in 2019. We still taste every batch before it ships."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "about-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Coffee people, not coffee marketing",
+      "subheading": "We started roasting in a borrowed garage in 2019. We still taste every batch before it ships.",
+      "image": {
+        "src": "/images/northwind/about.svg",
+        "alt": "Amber and cream abstract illustration of coffee beans",
+        "width": 1200,
+        "height": 800
+      },
+      "layout": "split"
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "about-values",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "What we care about",
+      "features": [
+        {
+          "_key": "v1",
+          "icon": "leaf",
+          "title": "Farmers first",
+          "text": "Long-term contracts mean farmers can plan, invest and keep quality high."
+        },
+        {
+          "_key": "v2",
+          "icon": "sparkles",
+          "title": "Flavour over hype",
+          "text": "We roast lighter to show where a coffee comes from."
+        },
+        {
+          "_key": "v3",
+          "icon": "users",
+          "title": "A small team",
+          "text": "Nine people, one roaster, and an unreasonable number of mugs."
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "about-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Notes from the morning crowd",
+      "testimonials": [
+        {
+          "_ref": "northwind.testimonial.1"
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "about-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false
+      },
+      "heading": "Come taste with us",
+      "text": "Join a free online cupping session on the first Thursday of each month.",
+      "cta": {
+        "label": "See the menu",
+        "internal": {
+          "_ref": "northwind.page.home"
+        }
+      },
+      "tone": "inverted"
+    }
+  ]
+}

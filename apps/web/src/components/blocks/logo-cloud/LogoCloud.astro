@@ -1,0 +1,67 @@
+---
+import { Container } from "@/components/ui/container";
+import { Marquee } from "@/components/ui/marquee";
+import BlockSection from "@/components/blocks/shared/BlockSection.astro";
+import type { LogoCloudBlock } from "@/lib/content/schema";
+
+interface Props {
+  block: LogoCloudBlock;
+}
+
+const { block } = Astro.props;
+const headingId = `${block._key}-heading`;
+const logoClass = "h-8 w-auto opacity-70 grayscale";
+---
+
+<BlockSection
+  settings={block.settings}
+  blockType="logoCloud"
+  labelledBy={block.heading ? headingId : undefined}
+>
+  <Container class="flex flex-col items-center gap-8">
+    {block.heading && (
+      <h2
+        id={headingId}
+        class="text-center text-sm font-semibold tracking-wide text-muted-foreground uppercase"
+      >
+        {block.heading}
+      </h2>
+    )}
+    {block.marquee ? (
+      /* CSS-only marquee; pauses for prefers-reduced-motion. */
+      <Marquee time={40}>
+        <ul class="flex items-center gap-16 px-8">
+          {block.logos.map((logo) => (
+            <li>
+              <img
+                src={logo.image.src}
+                alt={logo.image.alt}
+                width={logo.image.width}
+                height={logo.image.height}
+                loading="lazy"
+                decoding="async"
+                class={logoClass}
+              />
+            </li>
+          ))}
+        </ul>
+      </Marquee>
+    ) : (
+      <ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+        {block.logos.map((logo) => (
+          <li>
+            <img
+              src={logo.image.src}
+              alt={logo.image.alt}
+              width={logo.image.width}
+              height={logo.image.height}
+              loading="lazy"
+              decoding="async"
+              class={logoClass}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </Container>
+</BlockSection>

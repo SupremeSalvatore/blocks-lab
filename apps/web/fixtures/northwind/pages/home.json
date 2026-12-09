@@ -1,0 +1,263 @@
+{
+  "_id": "northwind.page.home",
+  "_type": "page",
+  "title": "Home",
+  "slug": {
+    "current": "home"
+  },
+  "brand": {
+    "_ref": "brand.northwind"
+  },
+  "seo": {
+    "title": "Northwind Coffee: Slow-roasted coffee, delivered while it still sings",
+    "description": "Small-batch beans from farms we visit every harvest, roasted on Tuesdays and at your door by Friday."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "home-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Slow-roasted coffee, delivered while it still sings",
+      "subheading": "Small-batch beans from farms we visit every harvest, roasted on Tuesdays and at your door by Friday.",
+      "image": {
+        "src": "/images/northwind/hero.svg",
+        "alt": "Bright amber coffee cup illustration on a cream background",
+        "width": 1200,
+        "height": 800
+      },
+      "primaryCta": {
+        "label": "Start my subscription",
+        "external": "/northwind/#get-started"
+      },
+      "secondaryCta": {
+        "label": "About us",
+        "internal": {
+          "_ref": "northwind.page.about"
+        }
+      },
+      "layout": "centered"
+    },
+    {
+      "_type": "logoCloud",
+      "_key": "home-logos",
+      "settings": {
+        "spacingTop": "none",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "As poured in",
+      "marquee": false,
+      "logos": [
+        {
+          "_key": "logo-kestrel-labs",
+          "name": "Kestrel Labs",
+          "image": {
+            "src": "/images/logos/kestrel-labs.svg",
+            "alt": "Kestrel Labs",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-pinecrest",
+          "name": "Pinecrest",
+          "image": {
+            "src": "/images/logos/pinecrest.svg",
+            "alt": "Pinecrest",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-lumen-co",
+          "name": "Lumen & Co",
+          "image": {
+            "src": "/images/logos/lumen-co.svg",
+            "alt": "Lumen & Co",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-harbor-nine",
+          "name": "Harbor Nine",
+          "image": {
+            "src": "/images/logos/harbor-nine.svg",
+            "alt": "Harbor Nine",
+            "width": 200,
+            "height": 48
+          }
+        },
+        {
+          "_key": "logo-quillfield",
+          "name": "Quillfield",
+          "image": {
+            "src": "/images/logos/quillfield.svg",
+            "alt": "Quillfield",
+            "width": 200,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "home-features",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "features"
+      },
+      "heading": "Why it tastes different",
+      "intro": "Every step, from farm to front door, is tuned for flavour rather than shelf life.",
+      "features": [
+        {
+          "_key": "f1",
+          "icon": "leaf",
+          "title": "Direct-trade farms",
+          "text": "We buy from twelve family farms and pay above fair-trade rates, every season."
+        },
+        {
+          "_key": "f2",
+          "icon": "coffee",
+          "title": "Roasted to order",
+          "text": "Beans are roasted after you order, never sitting in a warehouse."
+        },
+        {
+          "_key": "f3",
+          "icon": "clock",
+          "title": "Fresh in four days",
+          "text": "Roast on Tuesday, ship on Wednesday, brew by the weekend."
+        },
+        {
+          "_key": "f4",
+          "icon": "heart",
+          "title": "Brew guides included",
+          "text": "Each bag comes with a card tuned to its origin and roast."
+        },
+        {
+          "_key": "f5",
+          "icon": "globe",
+          "title": "Compostable bags",
+          "text": "Our bags break down in a home compost in about twelve weeks."
+        },
+        {
+          "_key": "f6",
+          "icon": "users",
+          "title": "Cupping club",
+          "text": "Monthly online tastings with our head roaster. Bring a mug."
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "_key": "home-stats",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "A few numbers we are proud of",
+      "stats": [
+        {
+          "_key": "s1",
+          "value": "12",
+          "label": "Partner farms"
+        },
+        {
+          "_key": "s2",
+          "value": "4 days",
+          "label": "Roast to doorstep"
+        },
+        {
+          "_key": "s3",
+          "value": "38k",
+          "label": "Bags shipped last year"
+        },
+        {
+          "_key": "s4",
+          "value": "4.9/5",
+          "label": "Average review"
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "home-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Notes from the morning crowd",
+      "testimonials": [
+        {
+          "_ref": "northwind.testimonial.1"
+        },
+        {
+          "_ref": "northwind.testimonial.2"
+        },
+        {
+          "_ref": "northwind.testimonial.3"
+        }
+      ]
+    },
+    {
+      "_type": "faq",
+      "_key": "home-faq",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false,
+        "anchor": "faq"
+      },
+      "heading": "Questions, answered",
+      "items": [
+        {
+          "_key": "q1",
+          "question": "How fresh is the coffee when it arrives?",
+          "answer": "We roast every Tuesday and ship on Wednesday. Most orders arrive within four days of roasting, which is right when the flavour opens up."
+        },
+        {
+          "_key": "q2",
+          "question": "Can I pause or skip a delivery?",
+          "answer": "Yes. Skip, pause or change your roast from your account at any time before Monday night.\n\nThere are no fees and no minimum term."
+        },
+        {
+          "_key": "q3",
+          "question": "Do you offer decaf?",
+          "answer": "We offer one Swiss Water decaf, rotated seasonally. It is chemical-free and, we think, surprisingly good."
+        },
+        {
+          "_key": "q4",
+          "question": "Which grind should I choose?",
+          "answer": "Whole bean keeps longest. If you need it ground, pick your brew method at checkout and we grind for it."
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "home-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false,
+        "anchor": "get-started"
+      },
+      "heading": "Your first bag is on us",
+      "text": "Start a subscription and we will send a 250 g bag of this month's single origin for free.",
+      "cta": {
+        "label": "Start my subscription",
+        "internal": {
+          "_ref": "northwind.page.about"
+        }
+      },
+      "tone": "default"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "northwind.navigation",
+  "_type": "navigation",
+  "brand": {
+    "_ref": "brand.northwind"
+  },
+  "items": [
+    {
+      "_key": "n1",
+      "label": "Home",
+      "internal": {
+        "_ref": "northwind.page.home"
+      }
+    },
+    {
+      "_key": "n2",
+      "label": "Features",
+      "external": "/northwind/#features"
+    },
+    {
+      "_key": "n3",
+      "label": "About",
+      "internal": {
+        "_ref": "northwind.page.about"
+      },
+      "children": [
+        {
+          "_key": "n3a",
+          "label": "FAQ",
+          "external": "/northwind/#faq"
+        },
+        {
+          "_key": "n3b",
+          "label": "Brew guides",
+          "external": "https://example.com/northwind/brew-guides"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+---
+import { Container } from "@/components/ui/container";
+import { Separator } from "@/components/ui/separator";
+import ReskinBar from "@/components/layout/ReskinBar.astro";
+import type { Brand } from "@/lib/brands";
+import type { SiteSettings } from "@/lib/content/schema";
+
+interface Props {
+  brand: Brand;
+  settings: SiteSettings;
+}
+
+const { brand, settings } = Astro.props;
+---
+
+<footer class="border-t bg-muted text-muted-foreground">
+  <Container class="flex flex-col gap-8 py-12">
+    <div class="flex flex-col justify-between gap-8 md:flex-row">
+      <div class="max-w-sm">
+        <p class="font-heading text-lg font-bold text-foreground">{brand.name}</p>
+        <p class="mt-2 text-sm">{settings.tagline}</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {settings.footerLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-foreground underline-offset-4 hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul class="flex gap-4 text-sm" aria-label="Social">
+        {settings.social.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              rel="noopener noreferrer"
+              class="text-foreground underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Separator />
+    <div class="flex flex-col justify-between gap-4 text-sm md:flex-row md:items-center">
+      <p>{brand.name} is a fictional brand. Block Lab demo content.</p>
+      <ReskinBar current={brand.slug} />
+    </div>
+  </Container>
+</footer>

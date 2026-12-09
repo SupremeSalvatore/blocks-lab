@@ -1,0 +1,98 @@
+{
+  "_id": "fern.page.about",
+  "_type": "page",
+  "title": "About",
+  "slug": {
+    "current": "about"
+  },
+  "brand": {
+    "_ref": "brand.fern"
+  },
+  "seo": {
+    "title": "About Fern Health",
+    "description": "We started Fern because good care needs time, and time is the first thing most systems cut."
+  },
+  "blocks": [
+    {
+      "_type": "hero",
+      "_key": "about-hero",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "Medicine with room to breathe",
+      "subheading": "We started Fern because good care needs time, and time is the first thing most systems cut.",
+      "image": {
+        "src": "/images/fern/about.svg",
+        "alt": "Soft green abstract illustration of a leaf",
+        "width": 1200,
+        "height": 800
+      },
+      "layout": "split"
+    },
+    {
+      "_type": "featureGrid",
+      "_key": "about-values",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "What guides us",
+      "features": [
+        {
+          "_key": "v1",
+          "icon": "heart",
+          "title": "Kindness is clinical",
+          "text": "Feeling heard is part of getting better."
+        },
+        {
+          "_key": "v2",
+          "icon": "leaf",
+          "title": "Prevention first",
+          "text": "We would rather help you stay well than treat you later."
+        },
+        {
+          "_key": "v3",
+          "icon": "shield",
+          "title": "Safety, always",
+          "text": "Clinical protocols are reviewed every quarter."
+        }
+      ]
+    },
+    {
+      "_type": "testimonials",
+      "_key": "about-testimonials",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "default",
+        "hidden": false
+      },
+      "heading": "In their words",
+      "testimonials": [
+        {
+          "_ref": "fern.testimonial.1"
+        }
+      ]
+    },
+    {
+      "_type": "cta",
+      "_key": "about-cta",
+      "settings": {
+        "spacingTop": "default",
+        "spacingBottom": "large",
+        "hidden": false
+      },
+      "heading": "Questions before you book?",
+      "text": "Our care coordinators answer messages within the hour on weekdays.",
+      "cta": {
+        "label": "Message us",
+        "internal": {
+          "_ref": "fern.page.home"
+        }
+      },
+      "tone": "inverted"
+    }
+  ]
+}

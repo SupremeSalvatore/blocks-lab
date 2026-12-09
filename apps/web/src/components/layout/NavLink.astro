@@ -1,0 +1,25 @@
+---
+import type { Link } from "@/lib/content/schema";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  link: Link;
+  currentPath: string;
+  class?: string;
+}
+
+const { link, currentPath, class: className = "" } = Astro.props;
+const isCurrent = !link.external && link.href === currentPath;
+---
+
+<a
+  href={link.href}
+  aria-current={isCurrent ? "page" : undefined}
+  rel={link.external ? "noopener noreferrer" : undefined}
+  class={cn(
+    "rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted aria-[current=page]:text-primary",
+    className,
+  )}
+>
+  {link.label}
+</a>
